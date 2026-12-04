@@ -32,10 +32,9 @@ metadata/_edit_lock_ = true
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 221.0
+offset_right = 275.0
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6666667)
-metadata/_edit_lock_ = true
 
 [node name="CenterContainer" type="CenterContainer" parent="BackgroundColour" unique_id=1133777358]
 layout_mode = 1
@@ -53,7 +52,8 @@ theme_override_constants/separation = 16
 [node name="Label" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=343152651]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "Game"
+text = "Stillcurrent
+ Folly"
 horizontal_alignment = 1
 
 [node name="ButtonPlay" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=5863869]

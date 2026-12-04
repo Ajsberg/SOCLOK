@@ -44,6 +44,7 @@ directories/dtl_directory={
 "S2": "res://Dialogic/Timelines/S2.dtl",
 "S3": "res://Dialogic/Timelines/S3.dtl",
 "S4": "res://Dialogic/Timelines/S4.dtl",
+"S5": "res://Dialogic/Timelines/S5.dtl",
 "TestTimeline": "res://Dialogic/Timelines/TestTimeline.dtl"
 }
 layout/style_directory={
