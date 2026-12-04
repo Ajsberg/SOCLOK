@@ -30,7 +30,6 @@ WindowManager="*res://Scripts/Globals/window_manager.gd"
 [dialogic]
 
 directories/dch_directory={
-"???": "res://Dialogic/Characters/???.dch",
 "Aqua": "res://Dialogic/Characters/Aqua.dch",
 "Bromkworth": "res://Dialogic/Characters/Bromkworth.dch",
 "Elijah": "res://Dialogic/Characters/Elijah.dch",
