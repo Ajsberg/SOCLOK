@@ -30,14 +30,20 @@ WindowManager="*res://Scripts/Globals/window_manager.gd"
 [dialogic]
 
 directories/dch_directory={
+"???": "res://Dialogic/Characters/???.dch",
+"Aqua": "res://Dialogic/Characters/Aqua.dch",
 "Bromkworth": "res://Dialogic/Characters/Bromkworth.dch",
 "Elijah": "res://Dialogic/Characters/Elijah.dch",
+"Esther": "res://Dialogic/Characters/Esther.dch",
 "Seer": "res://Dialogic/Characters/Seer.dch",
 "Verity": "res://Dialogic/Characters/Verity.dch",
 "charactertest": "res://Dialogic/Characters/charactertest.dch"
 }
 directories/dtl_directory={
+"S1": "res://Dialogic/Timelines/S1.dtl",
+"S2": "res://Dialogic/Timelines/S2.dtl",
 "S3": "res://Dialogic/Timelines/S3.dtl",
+"S4": "res://Dialogic/Timelines/S4.dtl",
 "TestTimeline": "res://Dialogic/Timelines/TestTimeline.dtl"
 }
 layout/style_directory={
