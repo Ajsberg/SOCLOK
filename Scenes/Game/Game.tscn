@@ -7,3 +7,5 @@
 [node name="MusicNode" type="Node" parent="." unique_id=256025352]
 script = ExtResource("1_rdw05")
 loop_song = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1081804631]
