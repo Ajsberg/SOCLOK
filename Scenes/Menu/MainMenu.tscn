@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://birew5in02uy" path="res://Scripts/Menu/main_menu.gd" id="1_a2ivp"]
 [ext_resource type="Script" uid="uid://bqnnhurccuigu" path="res://Scripts/Globals/music_starter.gd" id="2_mj0i0"]
+[ext_resource type="Texture2D" uid="uid://kdfcjmbpdkl4" path="res://Assets/Icons/Arrow.svg" id="3_35riq"]
 
 [node name="MainMenu" type="Control" unique_id=545043579]
 layout_mode = 3
@@ -60,16 +61,22 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Play"
+icon = ExtResource("3_35riq")
 alignment = 0
+expand_icon = true
 
 [node name="ButtonSettings" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=21658671]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Settings"
+icon = ExtResource("3_35riq")
 alignment = 0
+expand_icon = true
 
 [node name="ButtonQuit" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1011767606]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
+icon = ExtResource("3_35riq")
 alignment = 0
+expand_icon = true

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bwkc0fmw3j6dn"]
 
 [ext_resource type="Script" uid="uid://bt0eh36mtrriw" path="res://Scripts/Menu/settings_menu.gd" id="1_o4h48"]
+[ext_resource type="Texture2D" uid="uid://yfn14qbeop31" path="res://Assets/Icons/Arrow 2.svg" id="2_8oxvb"]
+[ext_resource type="Texture2D" uid="uid://3hprfsyx6g74" path="res://Assets/Icons/Restart.svg" id="3_7876s"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o4h48"]
 
@@ -98,12 +100,18 @@ layout_mode = 2
 
 [node name="ButtonBack" type="Button" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer2" unique_id=394482048]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
-text = "Back to Menu"
+text = "Back"
+icon = ExtResource("2_8oxvb")
 alignment = 0
+expand_icon = true
 
 [node name="ButtonReset" type="Button" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer2" unique_id=1763897016]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 text = "Reset"
+icon = ExtResource("3_7876s")
 alignment = 0
+expand_icon = true

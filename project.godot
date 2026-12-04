@@ -29,8 +29,17 @@ WindowManager="*res://Scripts/Globals/window_manager.gd"
 
 [dialogic]
 
-directories/dch_directory={}
-directories/dtl_directory={}
+directories/dch_directory={
+"Bromkworth": "res://Dialogic/Characters/Bromkworth.dch",
+"Elijah": "res://Dialogic/Characters/Elijah.dch",
+"Seer": "res://Dialogic/Characters/Seer.dch",
+"Verity": "res://Dialogic/Characters/Verity.dch",
+"charactertest": "res://Dialogic/Characters/charactertest.dch"
+}
+directories/dtl_directory={
+"S3": "res://Dialogic/Timelines/S3.dtl",
+"TestTimeline": "res://Dialogic/Timelines/TestTimeline.dtl"
+}
 layout/style_directory={
 "": "res://Dialogic/Styles/StyleDialogic.tres",
 "StyleDialogic": "res://Dialogic/Styles/StyleDialogic.tres"
@@ -71,6 +80,10 @@ audio/channel_defaults={
 }
 variables={}
 audio/type_sound_bus="SFX"
+text/dialog_text_prefix="[outline_size=10][outline_color=black]"
+text/custom_bbcode_effects=""
+text/input_action="dialogic_default_action"
+glossary/default_case_sensitive=true
 
 [display]
 
@@ -99,3 +112,7 @@ dialogic_default_action={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
