@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://mpoevbsanjkm"]
+
+[ext_resource type="Script" uid="uid://d0f3lax7ilbth" path="res://enemy_spawner.gd" id="1_tnrii"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=2107240474]
+script = ExtResource("1_tnrii")
+
+[node name="Timer" type="Timer" parent="." unique_id=476342473]
