@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dj7aj3dm0qcto"]
+
+[ext_resource type="Script" uid="uid://bqnnhurccuigu" path="res://Scripts/Globals/music_starter.gd" id="1_rdw05"]
+
+[node name="Game" type="Node2D" unique_id=2119939148]
+
+[node name="MusicNode" type="Node" parent="." unique_id=256025352]
+script = ExtResource("1_rdw05")
+loop_song = true

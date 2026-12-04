@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MusicLibrary" format=3 uid="uid://blvwcasw5m5pc"]
+
+[ext_resource type="Script" uid="uid://t3x7mgbmgqp2" path="res://Scripts/Globals/music_library.gd" id="1_library"]
+[ext_resource type="Script" uid="uid://cmbmhjkoijbm8" path="res://Scripts/Globals/music_track.gd" id="2_track"]
+
+[resource]
+script = ExtResource("1_library")

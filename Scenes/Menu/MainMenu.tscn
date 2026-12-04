@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://da3dbqafmufwq"]
+
+[ext_resource type="Script" uid="uid://birew5in02uy" path="res://Scripts/Menu/main_menu.gd" id="1_a2ivp"]
+[ext_resource type="Script" uid="uid://bqnnhurccuigu" path="res://Scripts/Globals/music_starter.gd" id="2_mj0i0"]
+
+[node name="MainMenu" type="Control" unique_id=545043579]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a2ivp")
+
+[node name="MusicNode" type="Node" parent="." unique_id=251708054]
+script = ExtResource("2_mj0i0")
+loop_song = true
+
+[node name="BackgroundTexture" type="TextureRect" parent="." unique_id=747878697]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="BackgroundColour" type="ColorRect" parent="." unique_id=21351493]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 221.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6666667)
+metadata/_edit_lock_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="BackgroundColour" unique_id=1133777358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="MenuBox" type="VBoxContainer" parent="BackgroundColour/CenterContainer" unique_id=1178664553]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=343152651]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Game"
+horizontal_alignment = 1
+
+[node name="ButtonPlay" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=5863869]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Play"
+alignment = 0
+
+[node name="ButtonSettings" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=21658671]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Settings"
+alignment = 0
+
+[node name="ButtonQuit" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1011767606]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+alignment = 0

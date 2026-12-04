@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dul7r6lmp15tw"]
+
+[ext_resource type="AudioStream" uid="uid://c2fgisvddlvx1" path="res://Assets/Sound and Music/Menu Selection Click.wav" id="1_lnv6f"]
+[ext_resource type="Script" uid="uid://dnud1g8gabdtb" path="res://Scripts/Globals/sound_controller.gd" id="1_m0ebr"]
+
+[node name="SoundController" type="Node" unique_id=1944379926]
+script = ExtResource("1_m0ebr")
+
+[node name="UISound" type="AudioStreamPlayer" parent="." unique_id=1078836467]
+stream = ExtResource("1_lnv6f")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="MusicA" type="AudioStreamPlayer" parent="." unique_id=441072819]
+volume_db = -80.0
+bus = &"Music"
+
+[node name="MusicB" type="AudioStreamPlayer" parent="." unique_id=1513989715]
+volume_db = -80.0
+bus = &"Music"

@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bwkc0fmw3j6dn"]
+
+[ext_resource type="Script" uid="uid://bt0eh36mtrriw" path="res://Scripts/Menu/settings_menu.gd" id="1_o4h48"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o4h48"]
+
+[node name="SettingsMenu" type="Control" unique_id=730791728]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o4h48")
+
+[node name="BackgroundTexture" type="TextureRect" parent="." unique_id=775688079]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="BackgroundColour" type="ColorRect" parent="." unique_id=1492751182]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 221.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6666667)
+metadata/_edit_lock_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="BackgroundColour" unique_id=2109842162]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="MenuBox" type="VBoxContainer" parent="BackgroundColour/CenterContainer" unique_id=1031163361]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=639201931]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=715471130]
+layout_mode = 2
+
+[node name="ButtonBorderless" type="CheckButton" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer" unique_id=1633320654]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_o4h48")
+
+[node name="Label" type="Label" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer" unique_id=1360291702]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Borderless"
+
+[node name="MasterLabel" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1354002438]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Master Volume:"
+
+[node name="HSliderMaster" type="HSlider" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1338002725]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=643904344]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Music Volume:"
+
+[node name="HSliderMusic" type="HSlider" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=665450943]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=2031695713]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SFX Volume:"
+
+[node name="HSliderSFX" type="HSlider" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=645618016]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=438061271]
+layout_mode = 2
+
+[node name="ButtonBack" type="Button" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer2" unique_id=394482048]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back to Menu"
+alignment = 0
+
+[node name="ButtonReset" type="Button" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer2" unique_id=1763897016]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset"
+alignment = 0

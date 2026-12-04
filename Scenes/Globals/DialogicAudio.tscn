@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://swrwj0beoxft"]
+
+[ext_resource type="Script" uid="uid://yssdksxuhd04" path="res://Scripts/Globals/dialogic_audio.gd" id="1_mafny"]
+
+[node name="DialogicAudio" type="Node" unique_id=1636382958]
+script = ExtResource("1_mafny")
