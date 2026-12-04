@@ -1,0 +1,2 @@
+# SOCLOK
+Repozytorium gry SOCŁOK
