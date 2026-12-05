@@ -1,0 +1,44 @@
+extends Control
+
+@export var next_scene_path: String = ""
+
+@onready var restart_button: Button = $VBoxContainer/Buttons/Restart
+@onready var back_menu_button: Button = $VBoxContainer/Buttons/BackMenu
+@onready var title_label: Label = $VBoxContainer/Title
+
+var _continuing := false
+
+func _ready() -> void:
+	visible = false
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	restart_button.pressed.connect(_on_restart_pressed)
+	# back_menu_button — placeholder, celowo bez podłączenia
+	var board := get_node_or_null("../../BasicTD") as BasicTD
+	if board != null:
+		board.game_over.connect(_on_game_over)
+		board.level_completed.connect(_on_level_completed)
+	else:
+		print("GameOver: brak BasicTD — uruchom Game.tscn")
+
+func _on_game_over() -> void:
+	_continuing = false
+	title_label.text = "Game Over"
+	restart_button.text = "Restart"
+	visible = true
+
+func _on_level_completed() -> void:
+	_continuing = next_scene_path != ""
+	title_label.text = "Level Complete"
+	restart_button.text = "Continue" if _continuing else "Restart"
+	visible = true
+
+func _on_restart_pressed() -> void:
+	get_tree().paused = false
+	if not _continuing:
+		get_tree().reload_current_scene()
+		return
+	if ResourceLoader.exists(next_scene_path):
+		get_tree().change_scene_to_file(next_scene_path)
+	else:
+		print("GameOver: nie znaleziono scenki '", next_scene_path, "' — restartuję poziom")
+		get_tree().reload_current_scene()

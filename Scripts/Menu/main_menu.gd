@@ -11,6 +11,7 @@ extends Control
 ## Scene paths must be exact res:// paths that include the .tscn extension.
 const GAME_SCENE := "res://Scenes/Game/Game.tscn"
 const SETTINGS_SCENE := "res://Scenes/Menu/SettingsMenu.tscn"
+const VN_SCENE := "res://Scenes/Story/Story1.tscn"
 const CREDITS_SCENE := "res://Scenes/Menu/Credits.tscn"
 
 
@@ -24,7 +25,8 @@ func _ready() -> void:
 
 
 func _on_button_play_pressed() -> void:
-	_change_scene(GAME_SCENE)
+	%ButtonPlay.disabled = true      # blokada podwójnego kliknięcia
+	_change_scene(VN_SCENE)
 
 
 func _on_button_settings_pressed() -> void:

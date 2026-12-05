@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://den8pr1p1u80x"]
 
 [ext_resource type="Script" uid="uid://c0jmecsjbbvbm" path="res://Scenes/Game/bullet.gd" id="1_ax704"]
-[ext_resource type="Texture2D" uid="uid://bnph20b415cqp" path="res://Assets/Art/Sprites/Tiles/tile_0064.png" id="1_fywly"]
+[ext_resource type="Texture2D" uid="uid://c0iorwxdtrhsi" path="res://Assets/Art/Sprites/Tiles/aquabaseturretprojectile.png" id="2_ax704"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mayyj"]
 radius = 14.0
@@ -10,7 +10,7 @@ radius = 14.0
 script = ExtResource("1_ax704")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1745619960]
-texture = ExtResource("1_fywly")
+texture = ExtResource("2_ax704")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1560613502]
 shape = SubResource("CircleShape2D_mayyj")

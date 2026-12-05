@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://crsu043xqyj1x"]
 
+[ext_resource type="Script" uid="uid://d0rnc8vxy4nxl" path="res://Scenes/Game/UI/td_ui.gd" id="1_g35gs"]
 [ext_resource type="Texture2D" uid="uid://doat1ioc8m714" path="res://Assets/UIArt/drewno.png" id="1_rtydp"]
-[ext_resource type="Texture2D" uid="uid://d2pec5cxiqlyd" path="res://Assets/Icons/icon.svg" id="2_g35gs"]
-[ext_resource type="Texture2D" uid="uid://d1spetjrnlrgv" path="res://Assets/Icons/HP.png" id="3_g35gs"]
 [ext_resource type="Texture2D" uid="uid://dwy2byllurkxs" path="res://Assets/Icons/walutaicon.png" id="3_j02lc"]
+[ext_resource type="Texture2D" uid="uid://c55ku3lchdn2g" path="res://Assets/Art/Sprites/Tiles/aquabaseturret.png" id="3_tr3rc"]
 [ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="4_tr3rc"]
+[ext_resource type="Texture2D" uid="uid://dfkdlw71ga3rp" path="res://Assets/Art/Sprites/Tiles/aquaswordturret.png" id="4_xb4l0"]
+[ext_resource type="Texture2D" uid="uid://fxrrgcdx3lnu" path="res://Assets/Art/Sprites/Tiles/aquaboomturret.png" id="5_2ennb"]
 [ext_resource type="Texture2D" uid="uid://by7all1smpt5" path="res://Assets/Icons/playicon.svg" id="5_xb4l0"]
 [ext_resource type="Texture2D" uid="uid://mvqw2e5gsty8" path="res://Assets/Icons/stopicon.svg" id="6_2ennb"]
 [ext_resource type="Texture2D" uid="uid://yfn14qbeop31" path="res://Assets/Icons/Arrow 2.svg" id="7_g61wy"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/HP.png" id="3_g35gs"]
 
 [node name="Tdui" type="Control" unique_id=984918853]
 layout_mode = 3
@@ -17,6 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("1_g35gs")
 
 [node name="UITexture" type="TextureRect" parent="." unique_id=777136591]
 layout_mode = 1
@@ -48,7 +52,7 @@ anchor_right = 0.5
 offset_left = -121.5
 offset_top = 72.0
 offset_right = 121.5
-offset_bottom = 489.0
+offset_bottom = 161.0
 grow_horizontal = 2
 
 [node name="TowerGrid" type="GridContainer" parent="UITexture/UIColour/TowerColour" unique_id=1911935804]
@@ -67,93 +71,24 @@ theme_override_constants/v_separation = 20
 columns = 3
 
 [node name="Tower1" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1787307353]
+custom_minimum_size = Vector2(64, 0)
 custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
+texture_normal = ExtResource("3_tr3rc")
 stretch_mode = 0
 
 [node name="Tower2" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=2062717118]
+custom_minimum_size = Vector2(64, 0)
 custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
+texture_normal = ExtResource("4_xb4l0")
 stretch_mode = 0
 
 [node name="Tower3" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=406093522]
+custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower4" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=271241838]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower5" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=706234255]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower6" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1815382633]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower7" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=334836009]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower8" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1235721686]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower9" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1971144614]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower10" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1521556849]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower11" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=768235824]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower12" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1473819888]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower13" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1698400815]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower14" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1560441958]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
-stretch_mode = 0
-
-[node name="Tower15" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=262042657]
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture_normal = ExtResource("2_g35gs")
+texture_normal = ExtResource("5_2ennb")
 stretch_mode = 0
 
 [node name="TopTDUI" type="Panel" parent="UITexture/UIColour" unique_id=788797688]

@@ -2,12 +2,19 @@
 
 [ext_resource type="Texture2D" uid="uid://3pgov6625owg" path="res://Assets/Art/Sprites/TileMaps/tilemap_packed.png" id="1_ww6nv"]
 [ext_resource type="Script" uid="uid://p6wdrimmw6k7" path="res://Scenes/Game/basic_td.gd" id="1_yfd0n"]
+[ext_resource type="Texture2D" uid="uid://c55ku3lchdn2g" path="res://Assets/Art/Sprites/Tiles/aquabaseturret.png" id="2_cpx1o"]
+[ext_resource type="Texture2D" uid="uid://dfkdlw71ga3rp" path="res://Assets/Art/Sprites/Tiles/aquaswordturret.png" id="3_q78sn"]
 [ext_resource type="Script" uid="uid://w7ggd6bhdkhn" path="res://Scenes/Game/spawn_point.gd" id="3_r56n5"]
 [ext_resource type="Texture2D" uid="uid://danuar7s7n5ie" path="res://Assets/Art/Sprites/Tiles/asstrawa2.png" id="3_rixjn"]
+[ext_resource type="Texture2D" uid="uid://fxrrgcdx3lnu" path="res://Assets/Art/Sprites/Tiles/aquaboomturret.png" id="4_2tvrl"]
 [ext_resource type="Texture2D" uid="uid://bg14342kjnq4y" path="res://Assets/Art/Sprites/Tiles/tile_0073.png" id="4_qapb7"]
+[ext_resource type="Texture2D" uid="uid://butovd7cwo88r" path="res://Assets/Art/Sprites/Tiles/aquabaseturretweapon.png" id="5_0s2lc"]
 [ext_resource type="Script" uid="uid://cnk4nelfe5tje" path="res://Scenes/Game/branch_path.gd" id="5_rixjn"]
+[ext_resource type="Texture2D" uid="uid://c7j12ikk2le4c" path="res://Assets/Art/Sprites/Tiles/aquaswordturretweapon.png" id="6_g2c6f"]
 [ext_resource type="PackedScene" uid="uid://d16mrgfikqlca" path="res://Scenes/Game/artifact.tscn" id="6_vq5ol"]
-[ext_resource type="Script" uid="uid://drgprldrii48x" path="res://door.gd" id="8_dxcys"]
+[ext_resource type="Script" uid="uid://drgprldrii48x" path="res://Scenes/Game/door.gd" id="8_dxcys"]
+[ext_resource type="Script" uid="uid://dqbh4t4ou54be" path="res://Scenes/Game/game_manager.gd" id="9_rmbwr"]
+[ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="12_l7kch"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8f5sq"]
 texture = ExtResource("1_ww6nv")
@@ -202,6 +209,8 @@ bg_color = Color(1, 0, 0, 1)
 
 [node name="BasicTD" type="Node2D" unique_id=45037 node_paths=PackedStringArray("build_layer")]
 script = ExtResource("1_yfd0n")
+type_textures = Array[Texture2D]([ExtResource("2_cpx1o"), ExtResource("3_q78sn"), ExtResource("4_2tvrl")])
+type_weapons = Array[Texture2D]([ExtResource("5_0s2lc"), ExtResource("6_g2c6f")])
 build_layer = NodePath("Grass")
 
 [node name="Paths" type="TileMapLayer" parent="." unique_id=1861391320]
@@ -297,24 +306,29 @@ text = "No"
 script = ExtResource("8_dxcys")
 
 [node name="HealthBar" type="ProgressBar" parent="DoorTarget" unique_id=73432092]
-offset_left = -20.0
+offset_left = -32.0
 offset_top = -22.0
-offset_right = 20.0
-offset_bottom = -16.0
+offset_right = 32.0
+offset_bottom = -12.0
 theme_override_styles/background = SubResource("StyleBoxFlat_rmbwr")
 theme_override_styles/fill = SubResource("StyleBoxFlat_mayyj")
 show_percentage = false
 
 [node name="Value" type="Label" parent="DoorTarget/HealthBar" unique_id=329450916]
-layout_mode = 0
-offset_left = -1.0
-offset_top = -3.0
-offset_right = 43.0
-offset_bottom = 9.0
-theme_override_font_sizes/font_size = 8
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("12_l7kch")
+theme_override_font_sizes/font_size = 12
 text = "100/100"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GameManager" type="Node" parent="." unique_id=1368666337]
+script = ExtResource("9_rmbwr")
 
 [connection signal="timeout" from="MobTimer" to="Path2D/SpawnPoint" method="_on_mob_timer_timeout"]
 [connection signal="timeout" from="StartTimer" to="Path2D/SpawnPoint" method="_on_start_timer_timeout"]

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cdculolh8hq6u"]
 
 [ext_resource type="Script" uid="uid://cqcqn4plkeab8" path="res://Scenes/Game/turret.gd" id="1_dqu0f"]
-[ext_resource type="Texture2D" uid="uid://du75uk0nqf4bn" path="res://Assets/Art/Sprites/Tiles/tile_0084.png" id="1_j3tqh"]
-[ext_resource type="Texture2D" uid="uid://dx1jwt8ope33v" path="res://Assets/Art/Sprites/Tiles/tile_0130.png" id="2_nignv"]
+[ext_resource type="Texture2D" uid="uid://c55ku3lchdn2g" path="res://Assets/Art/Sprites/Tiles/aquabaseturret.png" id="1_nignv"]
+[ext_resource type="Texture2D" uid="uid://butovd7cwo88r" path="res://Assets/Art/Sprites/Tiles/aquabaseturretweapon.png" id="2_6ijg4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mayyj"]
 radius = 74.02702
@@ -12,17 +12,15 @@ radius = 74.02702
 [node name="Tower" type="CharacterBody2D" parent="." unique_id=1067916002]
 
 [node name="Character" type="Sprite2D" parent="Tower" unique_id=518159163]
-texture = ExtResource("1_j3tqh")
+texture = ExtResource("1_nignv")
 
 [node name="Weapon" type="Sprite2D" parent="Tower/Character" unique_id=987687188]
-position = Vector2(5.0000005, 3.9999998)
-rotation = 1.5707964
-scale = Vector2(0.502474, 0.502474)
-texture = ExtResource("2_nignv")
+position = Vector2(0, -3.9999995)
+scale = Vector2(1.7512373, 1.7512373)
+texture = ExtResource("2_6ijg4")
 
 [node name="Marker2D" type="Marker2D" parent="Tower/Character/Weapon" unique_id=204394939]
-position = Vector2(-6.8883713e-07, -7.9606113)
-rotation = -1.5707964
+position = Vector2(7.9606123, 5.970462)
 scale = Vector2(1.0000001, 1.0000001)
 
 [node name="Area2D" type="Area2D" parent="Tower" unique_id=762301671]

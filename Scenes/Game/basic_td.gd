@@ -1,8 +1,18 @@
 extends Node2D
 class_name BasicTD
+signal game_over
+signal level_completed
 
 const Turret := preload("res://Scenes/Game/turret.tscn")
+const TURRET_TYPES := [
+	{"name": "ShooterTurret",  "cost": 20,  "damage": 34, "fire_rate": 0.8,  "speed": 900.0,  "range": 74.0,  "color": Color(1, 1, 1, 1)},
+	{"name": "SwordTurret",  "cost": 40,  "damage": 33, "fire_rate": 0.4, "speed": 1.0, "range": 26.0, "attack": "melee", "weapon_rotation": -1.5708, "weapon_offset": Vector2(13, 0),  "color": Color(1, 1, 1, 1)},
+	{"name": "MineTurret", "cost": 15, "damage": 66, "fire_rate": 1,  "speed": 1400.0, "range": 190.0, "color": Color(1.0, 0.8, 0.5, 1)},
+]
 
+var selected_type := 0
+@export var type_textures: Array[Texture2D] = []
+@export var type_weapons: Array[Texture2D] = []
 @onready var tile_map_layer: TileMapLayer = $Paths
 @export var build_layer: TileMapLayer   # warstwa trawy — przypisz "Grass" w Inspectorze
 @onready var main_path: Path2D = $Path2D
@@ -14,6 +24,34 @@ var ghost: Node2D = null
 @onready var prompt_panel: PanelContainer = $ArtifactPrompt/Panel
 var pending_branch: Path2D = null
 @onready var door: Door = $DoorTarget
+@onready var game: GameManager = $GameManager
+func current_type() -> Dictionary:
+	return TURRET_TYPES[selected_type]
+
+func current_cost() -> int:
+	return int(current_type().cost)
+
+func select_turret_type(index: int) -> void:
+	if index < 0 or index >= TURRET_TYPES.size():
+		return
+	selected_type = index
+	_apply_ghost_type()
+
+func type_data(index: int = -1) -> Dictionary:
+	var i := selected_type if index < 0 else index
+	var d: Dictionary = TURRET_TYPES[i].duplicate()
+	if i < type_textures.size() and type_textures[i] != null:
+		d["texture"] = type_textures[i]
+	if i < type_weapons.size() and type_weapons[i] != null:
+		d["weapon_texture"] = type_weapons[i]
+	return d
+
+func _apply_ghost_type() -> void:
+	if ghost == null:
+		return
+	var logic := ghost.get_node_or_null("Tower/Area2D/CollisionShape2D") as TurretUnit
+	if logic != null:
+		logic.configure(type_data())
 
 func artifact_cell(b: Path2D) -> Vector2i:
 	var art := b.get_node_or_null("Artifact")
@@ -38,6 +76,7 @@ func _ready() -> void:
 		if art != null:
 			art.modulate = Color(1, 1, 1, 0.3)   # niewykupiony = wyblakły
 			art.reset_hp()
+			art.set_active(false)               # pasek ukryty do zakupu
 			art.destroyed.connect(_on_artifact_destroyed.bind(b))
 		door.global_position = main_path.to_global(
 		main_path.curve.sample_baked(main_path.curve.get_baked_length()))
@@ -51,13 +90,14 @@ func _ready() -> void:
 	ghost.process_mode = Node.PROCESS_MODE_DISABLED   # nie strzela i nie wykrywa wrogów
 	ghost.z_index = 1
 	add_child(ghost)
+	_apply_ghost_type()
 
 func _process(_delta: float) -> void:
 	if ghost == null:
 		return
 	var cell := cell_under_mouse()
 	ghost.global_position = cell_center(cell)
-	if is_buildable(cell):
+	if is_buildable(cell) and game.money >= current_cost():
 		ghost.modulate = Color(0.45, 1.0, 0.45, 0.6)   # zielony = można
 	else:
 		ghost.modulate = Color(1.0, 0.35, 0.35, 0.6)   # czerwony = nie można
@@ -102,12 +142,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not is_buildable(cell):
 		return
+	if not game.spend_money(current_cost()):
+		return
 	_place_turret(cell)
 
 func _place_turret(cell: Vector2i) -> void:
 	var turret := Turret.instantiate()
 	add_child(turret)
 	turret.global_position = cell_center(cell)
+	var logic := turret.get_node_or_null("Tower/Area2D/CollisionShape2D") as TurretUnit
+	if logic != null:
+		logic.configure(type_data())
 	occupied[cell] = turret
 
 func free_branch_at(cell: Vector2i) -> Path2D:
@@ -124,6 +169,7 @@ func _on_yes_pressed() -> void:
 		pending_branch.artifact = art
 		art.modulate = Color(1, 1, 1, 1)
 		art.reset_hp()   # nowy zakup = pełne HP     
+		art.set_active(true)   # kupiony = pasek widoczny
 		occupied[artifact_cell(pending_branch)] = art
 	prompt_panel.visible = false
 	pending_branch = null
@@ -137,12 +183,21 @@ func _on_artifact_destroyed(b: Path2D) -> void:
 	var art := b.get_node_or_null("Artifact") as Artifact
 	if art != null:
 		art.modulate = Color(1, 1, 1, 0.3)   # znowu wyblakły = do kupienia
+		art.set_active(false)   # zniszczony = pasek znika
 	print("Artefakt zniszczony: ", b.name)
+	
 
 func door_take_damage(amount: int) -> void:
 	door.take_damage(amount)
 
 func _on_door_destroyed() -> void:
-	print("GAME OVER")
 	$MobTimer.stop()
 	$StartTimer.stop()
+	get_tree().paused = true
+	game_over.emit()
+
+func complete_level() -> void:
+	$MobTimer.stop()
+	$StartTimer.stop()
+	get_tree().paused = true
+	level_completed.emit()

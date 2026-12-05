@@ -7,11 +7,13 @@ class_name BasicEnemy
 @export var speed := 120.0
 @export var health := 100
 @export var door_damage := 10
+@export var gold_reward := 10
 
 var branch: Path2D = null
 var junction := 0.0
 var route: Path2D = null
 var board: BasicTD = null
+var is_dead := false
 
 func use_branch(b: Path2D) -> void:
 	branch = b
@@ -45,8 +47,17 @@ func _process(delta: float) -> void:
 			board.door_take_damage(door_damage)
 		queue_free()
 		
-func take_damage(amount:int) -> void:
+func take_damage(amount: int) -> void:
+	if is_dead:
+		return
 	health -= amount
-	print("HP: ", health)
 	if health <= 0:
-		queue_free()
+		die()
+
+func die() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	if board != null and board.game != null:
+		board.game.register_kill(gold_reward)
+	queue_free()

@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://byjp0r501x2xh"]
-
-[ext_resource type="Script" uid="uid://drgprldrii48x" path="res://door.gd" id="1_ba8gm"]
-
-[node name="Door" type="Node2D" unique_id=1504515742]
-script = ExtResource("1_ba8gm")
