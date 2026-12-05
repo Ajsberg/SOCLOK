@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0rnc8vxy4nxl" path="res://Scenes/Game/UI/td_ui.gd" id="1_g35gs"]
 [ext_resource type="Texture2D" uid="uid://doat1ioc8m714" path="res://Assets/UIArt/drewno.png" id="1_rtydp"]
+[ext_resource type="Texture2D" uid="uid://d1spetjrnlrgv" path="res://Assets/Icons/HP.png" id="3_g35gs"]
 [ext_resource type="Texture2D" uid="uid://dwy2byllurkxs" path="res://Assets/Icons/walutaicon.png" id="3_j02lc"]
 [ext_resource type="Texture2D" uid="uid://c55ku3lchdn2g" path="res://Assets/Art/Sprites/Tiles/aquabaseturret.png" id="3_tr3rc"]
 [ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="4_tr3rc"]
