@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://doat1ioc8m714" path="res://Assets/UIArt/drewno.png" id="1_rtydp"]
 [ext_resource type="Texture2D" uid="uid://d2pec5cxiqlyd" path="res://Assets/Icons/icon.svg" id="2_g35gs"]
+[ext_resource type="Texture2D" uid="uid://d1spetjrnlrgv" path="res://Assets/Icons/HP.png" id="3_g35gs"]
 [ext_resource type="Texture2D" uid="uid://dwy2byllurkxs" path="res://Assets/Icons/walutaicon.png" id="3_j02lc"]
 [ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="4_tr3rc"]
 [ext_resource type="Texture2D" uid="uid://by7all1smpt5" path="res://Assets/Icons/playicon.svg" id="5_xb4l0"]
@@ -183,7 +184,7 @@ columns = 5
 custom_minimum_size = Vector2(44, 44)
 custom_maximum_size = Vector2(44, 44)
 layout_mode = 2
-texture = ExtResource("3_j02lc")
+texture = ExtResource("3_g35gs")
 
 [node name="LabelLife" type="Label" parent="UITexture/UIColour/TopTDUI/StatsContainer" unique_id=2021580519]
 layout_mode = 2
