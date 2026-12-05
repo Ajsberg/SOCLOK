@@ -3,6 +3,7 @@ Seer: The shovel struck the earth. A metallic clank reverberated through the air
 join Elijah center
 Elijah: “Hey! Bromkworth!!! There’s some door over ‘ere.”
 join Bromkworth left [animation="Slide From Right"]
+update Elijah [animation="Shake X" mirrored="true"]
 Bromkworth: “Move ye fool! Let me see.”
 join Verity right [animation="Fade In"]
 Verity: “Ooooh, ancient looking ain’t it? The hicks back in town were talkin’ ‘bout some ghosts.”
