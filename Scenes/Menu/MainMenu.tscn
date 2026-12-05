@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://birew5in02uy" path="res://Scripts/Menu/main_menu.gd" id="1_a2ivp"]
 [ext_resource type="Script" uid="uid://bqnnhurccuigu" path="res://Scripts/Globals/music_starter.gd" id="2_mj0i0"]
+[ext_resource type="Texture2D" uid="uid://kdfcjmbpdkl4" path="res://Assets/Icons/Arrow.svg" id="3_35riq"]
+[ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="3_p4pvn"]
 
 [node name="MainMenu" type="Control" unique_id=545043579]
 layout_mode = 3
@@ -31,10 +33,9 @@ metadata/_edit_lock_ = true
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 221.0
+offset_right = 275.0
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6666667)
-metadata/_edit_lock_ = true
 
 [node name="CenterContainer" type="CenterContainer" parent="BackgroundColour" unique_id=1133777358]
 layout_mode = 1
@@ -51,25 +52,39 @@ theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=343152651]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Game"
+theme_override_fonts/font = ExtResource("3_p4pvn")
+theme_override_font_sizes/font_size = 66
+text = "Stillcurrent
+ Folly"
 horizontal_alignment = 1
 
 [node name="ButtonPlay" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=5863869]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_p4pvn")
+theme_override_font_sizes/font_size = 40
 text = "Play"
+icon = ExtResource("3_35riq")
 alignment = 0
+expand_icon = true
 
 [node name="ButtonSettings" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=21658671]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4pvn")
+theme_override_font_sizes/font_size = 40
 text = "Settings"
+icon = ExtResource("3_35riq")
 alignment = 0
+expand_icon = true
 
 [node name="ButtonQuit" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1011767606]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4pvn")
+theme_override_font_sizes/font_size = 40
 text = "Quit"
+icon = ExtResource("3_35riq")
 alignment = 0
+expand_icon = true
