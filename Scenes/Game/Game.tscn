@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqnnhurccuigu" path="res://Scripts/Globals/music_starter.gd" id="1_rdw05"]
 [ext_resource type="PackedScene" uid="uid://dmvg52460ftpw" path="res://Scenes/Game/basic_td.tscn" id="2_gwu2e"]
 [ext_resource type="PackedScene" uid="uid://crsu043xqyj1x" path="res://Scenes/Game/UI/TDUI.tscn" id="3_xbxml"]
+[ext_resource type="PackedScene" uid="uid://ditkdjtjb7oj8" path="res://Scenes/Game/UI/GameOver.tscn" id="4_ln2h6"]
 
 [node name="Game" type="Node2D" unique_id=2119939148]
 
@@ -17,3 +18,9 @@ position = Vector2(8, 3)
 
 [node name="Tdui" parent="UI" unique_id=984918853 instance=ExtResource("3_xbxml")]
 offset_left = 999.0
+
+[node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=1029344813]
+layer = 2
+
+[node name="GameOver" parent="GameOverLayer" unique_id=450938851 instance=ExtResource("4_ln2h6")]
+next_scene_path = "res://Scenes/Game/PostTD1.tscn"

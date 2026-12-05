@@ -1,19 +1,59 @@
-extends Node2D
+extends CollisionShape2D
+class_name TurretUnit
 @onready var sprite_2d: Sprite2D = $"../../Character"
 @onready var area_2d: Area2D = $".."
 
 const BulletScene := preload("res://Scenes/Game/bullet.tscn")
 @onready var marker_2d: Marker2D = $"../../Character/Weapon/Marker2D"
 
+@onready var weapon: Sprite2D = $"../../Character/Weapon"
+
+var is_melee := false
+var _swinging := false
+var _weapon_base_rot := 0.0
+var _weapon_base_pos := Vector2.ZERO
+
+func _ready() -> void:
+	_weapon_base_rot = weapon.rotation
+	_weapon_base_pos = weapon.position
+
 var cooldown := 0.0
 @export var FireRate := 0.8
 var CurrentTarget
 
-const BulletSpeed := 900.0
+@export var BulletSpeed := 900.0
 @export var Damage := 25
+@export var TurretRange := 74.0
 var AimPoint := Vector2.ZERO
 
+func configure(t: Dictionary) -> void:
+	Damage = t.damage
+	FireRate = t.fire_rate
+	BulletSpeed = t.speed
+	TurretRange = t.range
+	is_melee = String(t.get("attack", "ranged")) == "melee"
+	var new_shape := CircleShape2D.new()
+	new_shape.radius = TurretRange
+	shape = new_shape                     # skrypt jest na CollisionShape2D
+	var body := get_node_or_null("../../Character") as Sprite2D
+	
+	if body != null:
+		if t.has("texture") and t.texture != null:
+			body.texture = t.texture
+			body.modulate = Color.WHITE
+		else:
+			body.modulate = t.get("color", Color.WHITE)
+	if weapon != null:
+		weapon.visible = t.get("weapon_visible", true)
+		weapon.rotation = t.get("weapon_rotation", 0.0)
+		weapon.position = _weapon_base_pos + t.get("weapon_offset", Vector2.ZERO)
+		if t.has("weapon_texture") and t.weapon_texture != null:
+			weapon.texture = t.weapon_texture
+		_weapon_base_rot = weapon.rotation
+
 func _predict_aim_point(target: Node2D) -> Vector2:
+	if BulletSpeed <= 1.0:
+		return target.global_position
 	if target == null or not is_instance_valid(target):
 		return Vector2.ZERO
 	var follower := target.get_parent() as BasicEnemy
@@ -41,12 +81,38 @@ func _process(delta: float) -> void:
 	CurrentTarget = _pick_furthest_enemy()
 	if CurrentTarget == null:
 		return
+	if is_melee:
+		if not _swinging and is_instance_valid(CurrentTarget):
+			sprite_2d.look_at(CurrentTarget.global_position)
+		cooldown -= delta
+		if cooldown <= 0.0:
+			cooldown = FireRate
+			_swing()
+		return
 	AimPoint = _predict_aim_point(CurrentTarget)
 	sprite_2d.look_at(AimPoint)
 	cooldown -= delta
 	if cooldown <= 0.0:
 		cooldown = FireRate
 		_shoot()
+		
+func _swing() -> void:
+	if _swinging:
+		return
+	_swinging = true
+	_damage_in_range()
+	var tw := create_tween()
+	tw.tween_property(sprite_2d, "rotation", sprite_2d.rotation + TAU, 0.35) \
+		.set_trans(Tween.TRANS_LINEAR)
+	tw.tween_callback(func() -> void: _swinging = false)
+
+func _damage_in_range() -> void:
+	for body in area_2d.get_overlapping_bodies():
+		if not body.is_in_group("Enemies"):
+			continue
+		var enemy := body.get_parent() as BasicEnemy
+		if enemy != null:
+			enemy.take_damage(Damage)
 		
 
 func _shoot() -> void:
