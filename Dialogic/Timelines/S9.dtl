@@ -1,0 +1,25 @@
+join Esther left [animation="Fade In"]
+join Aqua right [animation="Fade In"]
+Esther: “And thus it is revealed. Despite their pleas, despite their struggles, fear runs at the heart of man. The trappings of flesh bind even those who think themselves just, in the currents of stagnancy.”
+update Aqua [animation="Shake X"]
+Aqua: “But—!”
+join Aquaves rightmost [animation="Fade In"]
+update Aquaves [animation="Shake X"]
+Aquaves: “What prompted you to discard them with such abandon?! They were pleading with the earnestness of a newborn, for a chance at life! To answer with death, that’s beyond monstrous.”
+Esther: “Listen, and listen well protoplast\:”
+Esther: “I will let the question pass, once. For it appears that your ignorance runs deeper than I initially thought.”
+Esther: “If you intend to advocate for the life of vermin, answer me.”
+Esther: “If bringing an unjust end to life is such a grave crime, then is it not worse still to come bearing harm to someone who has only defended themselves from trespassers? Is it justified for the ignorant to silence the truth of the world for nothing more than pursuit of greed?”
+Esther: “What crimes am I guilty of, that the filth itself hasn’t committed in kind?”
+Aquaves: “You may believe yourself absolved of the others, but Freebitty? They were willing to abandon their malice, the treasures of this place! It is different!”
+Esther: “Ah, but is it? Would it truly change a thing? What, pray tell, would stop them from ridding themselves of any bindings, any vows, that I could place upon them. And even if they did not, wouldn’t their very wounds, their silence, be enough to their ilk?”
+Esther: “No matter how much you cover, how much you hide… once you begin to shine, they will keep coming. They will shun you, they will cast you aside labeled as heretic for calling things as they are. And even if some were to keep their distance, even if some keep to their word; the cockroaches will keep falling through along with the grain.”
+Esther: “Like crabs they will claw at the spark trying to ascend the tar pit.”
+Esther: “This… thing, even when freed, would not differ from the rest. Neither its death, nor its life, would reflect the brilliance of the sun.”
+Aquaves: “But, then, if their state mattered none, if no more nor less would come later no matter the outcome… Then letting them go would not change a thing. Their absence wouldn’t have changed… a thing.”
+Aqua: “We… ah. That, that’s right. It was going to happen anyway. They would still be gone, We would still be here. So, there is no reason to worry! We don’t have to feel bad about them, when we could have never become friends!”
+Esther: “Indeed, protoplast. You begin to see the reality.”
+Esther: “ ‘Desire for companionship is the first to shed on the climb towards ascension, for when you come to rest at the very top, you will realize it to be nothing more than a shackle.’ ”
+[i]Aqua thinks it sees a smile flicker on its maker. A trick of the light. [/i]
+Esther: “I have other matters to attend to, now. I will leave to you the task of gathering the corpses.”
+[i]Wordlessly, Aqua moves to comply.[/i]

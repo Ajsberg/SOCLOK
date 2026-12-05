@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://b753fw52k618q"]
+
+[ext_resource type="FontFile" uid="uid://bgmi1urhkjh2c" path="res://Assets/UIArt/Font/EB_Garamond/static/EBGaramond-MediumItalic.ttf" id="1_6p01r"]
+[ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="1_6wcx4"]
+[ext_resource type="Script" uid="uid://7smpftpsurot" path="res://Scripts/Menu/credits_menu.gd" id="1_rc2un"]
+
+[node name="Credits" type="Control" unique_id=77148856]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rc2un")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=450366848]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="TextureRect" unique_id=1175830540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/CenterContainer" unique_id=345558873]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label3" type="Label" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=1667899920]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6p01r")
+theme_override_font_sizes/font_size = 32
+text = "Thank you for playing!"
+
+[node name="Label" type="Label" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=480175994]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6wcx4")
+theme_override_font_sizes/font_size = 60
+text = "Development Team:"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=1351850799]
+layout_mode = 2
+alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1272785132]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Role 1" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=2076639412]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6wcx4")
+theme_override_font_sizes/font_size = 45
+text = "Project Menager:"
+
+[node name="Osoba 1" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=1215686648]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Adolf Hitler"
+
+[node name="Role 2" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=865056502]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6wcx4")
+theme_override_font_sizes/font_size = 45
+text = "Lead Writer:"
+
+[node name="Osoba 2" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=244233659]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Adolf Hitler"
+
+[node name="Role 3" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=283879644]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6wcx4")
+theme_override_font_sizes/font_size = 45
+text = "Art Direction:"
+
+[node name="Osoba 3" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=74318148]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Adolf Hitler"
+
+[node name="Role 4" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=546949545]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6wcx4")
+theme_override_font_sizes/font_size = 45
+text = "Lead Programmer:"
+
+[node name="Osoba 4" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=1245831344]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Adolf Hitler"
+
+[node name="Role 5" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=221057090]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6wcx4")
+theme_override_font_sizes/font_size = 45
+text = "UI Designer & Programmer:"
+
+[node name="Osoba 5" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=515161640]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Adolf Hitler"
+
+[node name="Label2" type="Label" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=590972578]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_6wcx4")
+theme_override_font_sizes/font_size = 60
+text = "Special Thanks:"
+horizontal_alignment = 1
+
+[node name="Mati" type="Label" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=1776383743]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Mateusz Trześniewski"
+horizontal_alignment = 1
+
+[node name="Mati2" type="Label" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=564142218]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Hideo Kojima"
+horizontal_alignment = 1
+
+[node name="CenterContainer2" type="CenterContainer" parent="TextureRect" unique_id=458088557]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -63.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="TextureRect/CenterContainer2" unique_id=448035615]
+layout_mode = 2
+text = "Fonts: PixelPurl, EBGaramond. Third-party Assets: kenney.nl: UI Audio, Tiny Dungeon"

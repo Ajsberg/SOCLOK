@@ -31,10 +31,18 @@ WindowManager="*res://Scripts/Globals/window_manager.gd"
 
 directories/dch_directory={
 "Aqua": "res://Dialogic/Characters/Aqua.dch",
+"Aquanton": "res://Dialogic/Characters/Aquanton.dch",
+"Aquary": "res://Dialogic/Characters/Aquary.dch",
+"Aquaves": "res://Dialogic/Characters/Aquaves.dch",
 "Bromkworth": "res://Dialogic/Characters/Bromkworth.dch",
 "Elijah": "res://Dialogic/Characters/Elijah.dch",
 "Esther": "res://Dialogic/Characters/Esther.dch",
+"Freebitty": "res://Dialogic/Characters/Freebitty.dch",
+"Kneebitty": "res://Dialogic/Characters/Kneebitty.dch",
+"Preebitty": "res://Dialogic/Characters/Preebitty.dch",
 "Seer": "res://Dialogic/Characters/Seer.dch",
+"Treebitty": "res://Dialogic/Characters/Treebitty.dch",
+"Unknown": "res://Dialogic/Characters/Unknown.dch",
 "Verity": "res://Dialogic/Characters/Verity.dch",
 "charactertest": "res://Dialogic/Characters/charactertest.dch"
 }
@@ -44,6 +52,10 @@ directories/dtl_directory={
 "S3": "res://Dialogic/Timelines/S3.dtl",
 "S4": "res://Dialogic/Timelines/S4.dtl",
 "S5": "res://Dialogic/Timelines/S5.dtl",
+"S6": "res://Dialogic/Timelines/S6.dtl",
+"S7": "res://Dialogic/Timelines/S7.dtl",
+"S8": "res://Dialogic/Timelines/S8.dtl",
+"S9": "res://Dialogic/Timelines/S9.dtl",
 "TestTimeline": "res://Dialogic/Timelines/TestTimeline.dtl"
 }
 layout/style_directory={
@@ -90,6 +102,8 @@ text/dialog_text_prefix="[outline_size=10][outline_color=black]"
 text/custom_bbcode_effects=""
 text/input_action="dialogic_default_action"
 glossary/default_case_sensitive=true
+glossary/glossary_files=["uid://ug134tqc1x8u"]
+history/simple_history_enabled=true
 
 [display]
 

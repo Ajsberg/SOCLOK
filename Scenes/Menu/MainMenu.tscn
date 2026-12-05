@@ -79,6 +79,16 @@ icon = ExtResource("3_35riq")
 alignment = 0
 expand_icon = true
 
+[node name="ButtonCredits" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1468562086]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_p4pvn")
+theme_override_font_sizes/font_size = 40
+text = "Credits"
+icon = ExtResource("3_35riq")
+alignment = 0
+expand_icon = true
+
 [node name="ButtonQuit" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1011767606]
 unique_name_in_owner = true
 layout_mode = 2
