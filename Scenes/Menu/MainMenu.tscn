@@ -55,7 +55,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("3_p4pvn")
 theme_override_font_sizes/font_size = 66
 text = "Stillcurrent
- Folly"
+Folly"
 horizontal_alignment = 1
 
 [node name="ButtonPlay" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=5863869]
