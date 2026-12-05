@@ -24,7 +24,7 @@ var countdown_label: Label = null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	board = get_node_or_null("../../BasicTD") as BasicTD
+	board = _find_board()
 	if board == null or board.game == null:
 		print("TDUI: brak BasicTD/GameManager — uruchom Game.tscn")
 		return
@@ -57,6 +57,15 @@ func _ready() -> void:
 	if play_pause is BaseButton:
 		play_pause.set_pressed_no_signal(true)
 
+func _find_board() -> BasicTD:
+	var p := get_parent()
+	var root := p.get_parent() if p != null else null
+	if root == null:
+		return null
+	for n in root.get_children():
+		if n is BasicTD:
+			return n
+	return null
 func _on_tower_pressed(index: int) -> void:
 	board.select_turret_type(index)
 	_update_selection()

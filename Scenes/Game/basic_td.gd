@@ -7,7 +7,7 @@ const Turret := preload("res://Scenes/Game/turret.tscn")
 const ARTIFACT_COST := 50
 const TURRET_TYPES := [
 	{"name": "ShooterTurret",  "cost": 20,  "damage": 34, "fire_rate": 0.8,  "speed": 900.0,  "range": 74.0,  "color": Color(1, 1, 1, 1)},
-	{"name": "SwordTurret",  "cost": 40,  "damage": 33, "fire_rate": 0.4, "speed": 1.0, "range": 26.0, "attack": "melee", "weapon_rotation": -1.5708, "weapon_offset": Vector2(13, 0),  "color": Color(1, 1, 1, 1)},
+	{"name": "SwordTurret",  "cost": 40,  "damage": 20, "fire_rate": 0.4, "speed": 1.0, "range": 26.0, "attack": "melee", "weapon_rotation": -1.5708, "weapon_offset": Vector2(13, 0),  "color": Color(1, 1, 1, 1)},
 	{"name": "MineTurret", "cost": 15, "damage": 66, "fire_rate": 1, "speed": 0.0, "range": 16.0, "attack": "mine", "weapon_visible": false, "detect_cells": 1, "blast_cells": 2, "color": Color(1.0, 0.8, 0.5, 1)}]
 
 var selected_type := 0
@@ -150,6 +150,9 @@ func is_buildable(cell: Vector2i) -> bool:
 	return tile_map_layer.get_used_rect().has_point(cell)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		_sell_turret(cell_under_mouse())
+		return
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return
 	if prompt_panel.visible:
@@ -180,8 +183,19 @@ func _place_turret(cell: Vector2i) -> void:
 		logic.configure(type_data())
 		if logic.has_signal("exploded"):
 			logic.exploded.connect(func() -> void: occupied.erase(cell))
+	turret.set_meta("cost", current_cost())
 	occupied[cell] = turret
 
+func _sell_turret(cell: Vector2i) -> void:
+	var t := occupied.get(cell) as Node
+	if t == null or not is_instance_valid(t):
+		occupied.erase(cell)
+		return
+	if not t.has_meta("cost"):
+		return
+	game.add_money(int(t.get_meta("cost")))
+	occupied.erase(cell)
+	t.queue_free()
 func free_branch_at(cell: Vector2i) -> Path2D:
 	for b in branches:
 		if b.artifact == null and artifact_cell(b) == cell:

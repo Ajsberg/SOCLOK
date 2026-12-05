@@ -13,7 +13,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	restart_button.pressed.connect(_on_restart_pressed)
 	back_menu_button.pressed.connect(_on_back_menu_pressed)
-	var board := get_node_or_null("../../BasicTD") as BasicTD
+	var board := _find_board()
 	if board != null:
 		board.game_over.connect(_on_game_over)
 		board.level_completed.connect(_on_level_completed)
@@ -48,3 +48,13 @@ func _on_back_menu_pressed() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	get_tree().change_scene_to_file("res://Scenes/Menu/MainMenu.tscn")
+
+func _find_board() -> BasicTD:
+	var p := get_parent()
+	var root := p.get_parent() if p != null else null
+	if root == null:
+		return null
+	for n in root.get_children():
+		if n is BasicTD:
+			return n
+	return null
