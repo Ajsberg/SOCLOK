@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ctb5byankbsrd"
+path="res://.godot/imported/Delve Within The Soul.mp3-14d6bf722731a75e2da91d006fc27620.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound and Music/Music/Delve Within The Soul.mp3"
+dest_files=["res://.godot/imported/Delve Within The Soul.mp3-14d6bf722731a75e2da91d006fc27620.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

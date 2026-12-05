@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cubu0lycaqtde"
+path="res://.godot/imported/Crossing The Depths Of Sorrow.mp3-8501133fe3d7ab3a0c17eaabcd4be805.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound and Music/Music/Crossing The Depths Of Sorrow.mp3"
+dest_files=["res://.godot/imported/Crossing The Depths Of Sorrow.mp3-8501133fe3d7ab3a0c17eaabcd4be805.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

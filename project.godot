@@ -13,6 +13,7 @@ config_version=5
 config/name="GameJamProject"
 run/main_scene="uid://da3dbqafmufwq"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/show_image=false
 config/icon="res://Assets/Icons/icon.svg"
 
 [audio]

@@ -9,7 +9,9 @@
 
 [node name="MusicNode" type="Node" parent="." unique_id=256025352]
 script = ExtResource("1_rdw05")
+playlist = Array[String](["menu", "chill", "battle", "spiewanie", "hype"])
 loop_song = true
+shuffle = true
 
 [node name="BasicTD" parent="." unique_id=45037 instance=ExtResource("2_gwu2e")]
 position = Vector2(8, 3)

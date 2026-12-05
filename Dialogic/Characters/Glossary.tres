@@ -5,11 +5,65 @@
 [resource]
 script = ExtResource("1_2ktln")
 entries = {
+"Aqua": {
+"color": Color(0, 0.77254903, 1, 1),
+"name": "Aqua",
+"text": "Protoplast.
+",
+"title": "Aqua"
+},
+"Bromkworth": {
+"color": Color(0.27450982, 0.63529414, 0.11372549, 1),
+"enabled": true,
+"name": "Bromkworth",
+"text": "There is little difference between an Inquisitor and a Thrillseeker. Bromkworth chose the path of highest profit. ",
+"title": "Bromkworth"
+},
+"Elijah": {
+"color": Color(0, 0.42352942, 0.8666667, 1),
+"name": "Elijah",
+"text": "Elijah is a coward. 
+",
+"title": "Elijah"
+},
 "Esther": {
 "case_sensitive": true,
 "color": Color(0.48235294, 0.1764706, 0.88235295, 1),
-"enabled": false,
+"enabled": true,
 "name": "Esther",
-"text": ""
-}
+"text": "Ancient light of the Stillcurrent.
+",
+"title": "Esther"
+},
+"Freebity": {
+"color": Color(0.6901961, 0.8784314, 0.9019608, 1),
+"name": "Freebity",
+"text": "They who cling, with a sort of desperate strength, to the fables of old.
+",
+"title": "Freebity"
+},
+"Preebitty": {
+"case_sensitive": true,
+"color": Color(0.6901961, 0.8784314, 0.9019608, 1),
+"name": "Preebitty",
+"text": "The youngest Proprietario. The price of everlasting knowledge lies in the utter annihilation of the self.
+",
+"title": "Preebitty"
+},
+"Treebitty": {
+"color": Color(0.6901961, 0.8784314, 0.9019608, 1),
+"name": "Treebitty",
+"text": "An Inquisitor of the Librigants, a novice Traduttore. 
+",
+"title": "Treebitty"
+},
+"Verity": {
+"alternatives": ["Vert"],
+"color": Color(1, 0.9098039, 0, 1),
+"name": "Verity",
+"text": "She sees the beauty in the one-not smell of death which follows every step of the Thrillseekers.
+",
+"title": "Verity"
+},
+"Vert": "Verity"
 }

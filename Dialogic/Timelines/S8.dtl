@@ -1,3 +1,4 @@
+[background arg="res://Assets/UIArt/Brick wall.png" fade="0.0"]
 join Esther center [animation="Fade In"]
 join Aquanton left [animation="Fade In" mirrored="true"]
 Aquanton: “Ahahaha! Your blade is now your folly! The juices drip from your face oh so deliciously. Your friends have passed and now the bell tolls for you!”

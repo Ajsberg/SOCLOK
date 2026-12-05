@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dgjho2mq26yox"
+path="res://.godot/imported/FEARMONGER.mp3-d169c1918f75e37f16ee023e1a610f11.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound and Music/Music/FEARMONGER.mp3"
+dest_files=["res://.godot/imported/FEARMONGER.mp3-d169c1918f75e37f16ee023e1a610f11.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
