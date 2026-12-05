@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bqnnhurccuigu" path="res://Scripts/Globals/music_starter.gd" id="2_mj0i0"]
 [ext_resource type="Texture2D" uid="uid://kdfcjmbpdkl4" path="res://Assets/Icons/Arrow.svg" id="3_35riq"]
 [ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="3_p4pvn"]
+[ext_resource type="Texture2D" uid="uid://orjtipuxhs25" path="res://Assets/UIArt/menubackground.png" id="3_s3ie0"]
 
 [node name="MainMenu" type="Control" unique_id=545043579]
 layout_mode = 3
@@ -26,8 +27,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-expand_mode = 1
-stretch_mode = 1
+texture = ExtResource("3_s3ie0")
+expand_mode = 3
 metadata/_edit_lock_ = true
 
 [node name="BackgroundColour" type="ColorRect" parent="." unique_id=21351493]

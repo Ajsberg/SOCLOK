@@ -1,14 +1,32 @@
 [background arg="res://Assets/UIArt/Brick wall.png" fade="0.0"]
 join Aqua right [animation="Fade In"]
 join Elijah center
-update Elijah [animation="Shake X"]
+update Elijah [animation="Bounce"]
 Elijah: “What the hell is that!!??”
-join Bromkworth left [animation="Fade In"]
-update Bromkworth [animation="Shake X"]
 Bromkworth: “Hold that crossbow steady boy! Or else I’ll be the one you should fear.”
-Aqua: “Hi guys! Woah those are big things you are holding!”
-join Verity leftmost [animation="Slide From Left"]
+join Bromkworth left [animation="Fade In"]
+Aqua: “Hello! Woah those are some big things you are holding!”
 Verity: “Shush! Ya hear that? The sprites draw close.”
-Elijah: “H-Holy hell, time to go!”
+Elijah: “H-Holy hell, time to scram!”
 update Bromkworth [animation="Shake X"]
 Bromkworth: “Stand yer ground man! Mum would want you to be a coward, would she?”
+join Verity leftmost [animation="Slide From Left"]
+update Elijah left [animation="Shake X" move_time="0.5"]
+Aqua: “Hey, don’t ignore Us! We’re right here! Look!”
+Verity: “Strike true ye vengeful! The beast is here!”
+Elijah: “A-aaah!!”
+update Bromkworth [animation="Shake X" wait="true"]
+update Elijah center [animation="Shake X" move_time="1.0"]
+Aqua: We only want to talk, friends! Follow Us out unto the breezing fields!”
+Bromkworth: “It wants to lead you astray, away from the gold, don’t listen. Hurry with the bolt son! Lest you want yer arse kicked!”
+Verity: “Another one chief! Look!”
+join Aquary rightmost [animation="Fade In"]
+Aquary: “Approacheth thee the exit. Many curious exchanges await. On Our word, please do make your leave.”
+Elijah: "T-that’s far too many! I’m leaving!”
+Verity: “C’mon brother, shoot it! Shoot it!”
+join Aquanton rightmost [animation="Fade In"]
+leave Aquary [animation="Fade Out"]
+Aquanton: “You fools, we will converse until the time of your flesh passes and you are returned to nature, leave the Atrium, Our words will spell your doom!”
+Bromkworth: “Now, that will be enough. Hand me that crossbow L! They can’t overrun us!”
+[i]Whoosh! Thunk[/i]
+Aqua: “Woah! Why do you send arrows Our way?! Fine, if you do not want to talk, taste the flames of the Stillcurrent!”
