@@ -4,6 +4,13 @@ class_name TurretUnit
 @onready var area_2d: Area2D = $".."
 
 const BulletScene := preload("res://Scenes/Game/bullet.tscn")
+const BOOM_FRAMES := [
+	preload("res://Assets/Art/Sprites/Tiles/boom1.png"),
+	preload("res://Assets/Art/Sprites/Tiles/boom2.png"),
+	preload("res://Assets/Art/Sprites/Tiles/boom3.png"),
+	preload("res://Assets/Art/Sprites/Tiles/boom4.png"),
+	preload("res://Assets/Art/Sprites/Tiles/boom5.png"),
+]
 @onready var marker_2d: Marker2D = $"../../Character/Weapon/Marker2D"
 
 @onready var weapon: Sprite2D = $"../../Character/Weapon"
@@ -12,6 +19,13 @@ var is_melee := false
 var _swinging := false
 var _weapon_base_rot := 0.0
 var _weapon_base_pos := Vector2.ZERO
+signal exploded
+var is_mine := false
+var _arm_left := 0.0
+var _exploded := false
+var CellSize := 16.0
+var DetectCells := 1.0
+var BlastCells := 2.0
 
 func _ready() -> void:
 	_weapon_base_rot = weapon.rotation
@@ -32,6 +46,13 @@ func configure(t: Dictionary) -> void:
 	BulletSpeed = t.speed
 	TurretRange = t.range
 	is_melee = String(t.get("attack", "ranged")) == "melee"
+	is_mine = String(t.get("attack", "ranged")) == "mine"
+	if is_mine:
+		_arm_left = 0.4
+		CellSize = float(t.get("cell_size", 16.0))
+		DetectCells = float(t.get("detect_cells", 1.0))
+		BlastCells = float(t.get("blast_cells", 2.0))
+		TurretRange = CellSize * DetectCells
 	var new_shape := CircleShape2D.new()
 	new_shape.radius = TurretRange
 	shape = new_shape                     # skrypt jest na CollisionShape2D
@@ -78,6 +99,9 @@ func _predict_aim_point(target: Node2D) -> Vector2:
 
 	
 func _process(delta: float) -> void:
+	if is_mine:
+		_process_mine(delta)
+		return
 	CurrentTarget = _pick_furthest_enemy()
 	if CurrentTarget == null:
 		return
@@ -140,3 +164,47 @@ func _pick_furthest_enemy() -> Node2D:
 			best = body
 			
 	return best
+	
+func _enemies_in_cells(cells: float) -> Array:
+	var hits: Array = []
+	for e in get_tree().get_nodes_in_group("Enemies"):
+		if not is_instance_valid(e):
+			continue
+		var d: Vector2 = (e.global_position - global_position) / CellSize
+		if absf(d.x) <= cells + 0.5 and absf(d.y) <= cells + 0.5:
+			hits.append(e)
+	return hits
+
+func _process_mine(delta: float) -> void:
+	if _exploded:
+		return
+	if _arm_left > 0.0:
+		_arm_left -= delta
+		return
+	if not _enemies_in_cells(DetectCells).is_empty():
+		_explode()
+
+func _explode() -> void:
+	if _exploded:
+		return
+	_exploded = true
+	var root := get_parent().get_parent().get_parent()
+	for e in _enemies_in_cells(BlastCells):
+		var enemy := e.get_parent() as BasicEnemy
+		if enemy != null:
+			enemy.take_damage(Damage)
+	exploded.emit()
+	_spawn_boom()
+	root.queue_free()
+
+func _spawn_boom() -> void:
+	var fx := Sprite2D.new()
+	fx.texture = BOOM_FRAMES[0]
+	fx.z_index = 10
+	get_tree().current_scene.add_child(fx)
+	fx.global_position = global_position
+	var tw := fx.create_tween()
+	for i in range(1, BOOM_FRAMES.size()):
+		tw.tween_callback(func() -> void: fx.texture = BOOM_FRAMES[i])
+		tw.tween_interval(0.08)
+	tw.tween_callback(fx.queue_free)

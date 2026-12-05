@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://by7all1smpt5" path="res://Assets/Icons/playicon.svg" id="5_xb4l0"]
 [ext_resource type="Texture2D" uid="uid://mvqw2e5gsty8" path="res://Assets/Icons/stopicon.svg" id="6_2ennb"]
 [ext_resource type="Texture2D" uid="uid://yfn14qbeop31" path="res://Assets/Icons/Arrow 2.svg" id="7_g61wy"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/HP.png" id="3_g35gs"]
 
 [node name="Tdui" type="Control" unique_id=984918853]
 layout_mode = 3
@@ -53,7 +52,7 @@ anchor_right = 0.5
 offset_left = -121.5
 offset_top = 72.0
 offset_right = 121.5
-offset_bottom = 161.0
+offset_bottom = 170.0
 grow_horizontal = 2
 
 [node name="TowerGrid" type="GridContainer" parent="UITexture/UIColour/TowerColour" unique_id=1911935804]
@@ -177,14 +176,13 @@ horizontal_alignment = 1
 
 [node name="Panel" type="Panel" parent="UITexture/UIColour" unique_id=706676732]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = -1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 11.0
-offset_top = -94.0
-offset_right = -13.0
-offset_bottom = -11.0
+offset_top = -133.0
+offset_right = -2.0
+offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -204,13 +202,37 @@ grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Play_PauseButton" type="TextureButton" parent="UITexture/UIColour/Panel/NavigationContainer" unique_id=521139942]
+[node name="VBoxContainer" type="VBoxContainer" parent="UITexture/UIColour/Panel/NavigationContainer" unique_id=1925009006]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UITexture/UIColour/Panel/NavigationContainer/VBoxContainer" unique_id=710971940]
+layout_mode = 2
+alignment = 1
+
+[node name="Play_PauseButton" type="TextureButton" parent="UITexture/UIColour/Panel/NavigationContainer/VBoxContainer/HBoxContainer2" unique_id=521139942]
 custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
 toggle_mode = true
 texture_normal = ExtResource("5_xb4l0")
 texture_pressed = ExtResource("6_2ennb")
 stretch_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UITexture/UIColour/Panel/NavigationContainer/VBoxContainer" unique_id=1498793748]
+layout_mode = 2
+alignment = 1
+
+[node name="Speed1" type="Button" parent="UITexture/UIColour/Panel/NavigationContainer/VBoxContainer/HBoxContainer" unique_id=1258276394]
+layout_mode = 2
+text = "x1"
+
+[node name="Speed2" type="Button" parent="UITexture/UIColour/Panel/NavigationContainer/VBoxContainer/HBoxContainer" unique_id=1553718085]
+layout_mode = 2
+text = "x2"
+
+[node name="Speed3" type="Button" parent="UITexture/UIColour/Panel/NavigationContainer/VBoxContainer/HBoxContainer" unique_id=1882604942]
+layout_mode = 2
+text = "x3"
 
 [node name="BackMenuButton" type="Button" parent="UITexture/UIColour/Panel/NavigationContainer" unique_id=1142652084]
 custom_minimum_size = Vector2(150, 0)
