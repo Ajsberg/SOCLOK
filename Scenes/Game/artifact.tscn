@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d16mrgfikqlca"]
+
+[ext_resource type="Script" uid="uid://1euwc4ujsida" path="res://Scenes/Game/artifact.gd" id="1_vudh3"]
+
+[node name="Artifact" type="Node2D" unique_id=1133154221]
+script = ExtResource("1_vudh3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=978860854]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1508866176]

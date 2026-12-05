@@ -15,22 +15,18 @@ radius = 74.02702
 texture = ExtResource("1_j3tqh")
 
 [node name="Weapon" type="Sprite2D" parent="Tower/Character" unique_id=987687188]
-position = Vector2(-4.7683716e-07, 6.9999995)
-rotation = -3.1415925
+position = Vector2(5.0000005, 3.9999998)
+rotation = 1.5707964
 scale = Vector2(0.502474, 0.502474)
 texture = ExtResource("2_nignv")
 
 [node name="Marker2D" type="Marker2D" parent="Tower/Character/Weapon" unique_id=204394939]
 position = Vector2(-6.8883713e-07, -7.9606113)
-rotation = -1.569043
+rotation = -1.5707964
 scale = Vector2(1.0000001, 1.0000001)
 
 [node name="Area2D" type="Area2D" parent="Tower" unique_id=762301671]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tower/Area2D" unique_id=2076802217]
-visible = false
 shape = SubResource("CircleShape2D_mayyj")
 script = ExtResource("1_dqu0f")
-
-[connection signal="area_entered" from="Tower/Area2D" to="Tower/Area2D/CollisionShape2D" method="_on_area_2d_area_entered"]
-[connection signal="body_entered" from="Tower/Area2D" to="Tower/Area2D/CollisionShape2D" method="_on_area_2d_body_entered"]
