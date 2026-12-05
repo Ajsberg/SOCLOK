@@ -16,6 +16,7 @@ script = ExtResource("1_a2ivp")
 
 [node name="MusicNode" type="Node" parent="." unique_id=251708054]
 script = ExtResource("2_mj0i0")
+playlist = Array[String](["menu", "chill"])
 loop_song = true
 
 [node name="BackgroundTexture" type="TextureRect" parent="." unique_id=747878697]

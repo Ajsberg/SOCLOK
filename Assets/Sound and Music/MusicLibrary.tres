@@ -2,6 +2,42 @@
 
 [ext_resource type="Script" uid="uid://t3x7mgbmgqp2" path="res://Scripts/Globals/music_library.gd" id="1_library"]
 [ext_resource type="Script" uid="uid://cmbmhjkoijbm8" path="res://Scripts/Globals/music_track.gd" id="2_track"]
+[ext_resource type="AudioStream" uid="uid://cubu0lycaqtde" path="res://Assets/Sound and Music/Music/Crossing The Depths Of Sorrow.mp3" id="3_eyr0u"]
+[ext_resource type="AudioStream" uid="uid://dgjho2mq26yox" path="res://Assets/Sound and Music/Music/FEARMONGER.mp3" id="4_ajlku"]
+[ext_resource type="AudioStream" uid="uid://cqlvhs4b4aaht" path="res://Assets/Sound and Music/Music/Dreamer's Domain.mp3" id="5_twjsq"]
+[ext_resource type="AudioStream" uid="uid://daoweut6r3llj" path="res://Assets/Sound and Music/Music/Soaring In Ambition.mp3" id="6_j5jcs"]
+[ext_resource type="AudioStream" uid="uid://ctb5byankbsrd" path="res://Assets/Sound and Music/Music/Delve Within The Soul.mp3" id="7_ikbl3"]
+
+[sub_resource type="Resource" id="Resource_cvq1h"]
+script = ExtResource("2_track")
+name = "menu"
+stream = ExtResource("3_eyr0u")
+metadata/_custom_type_script = "uid://cmbmhjkoijbm8"
+
+[sub_resource type="Resource" id="Resource_ovti1"]
+script = ExtResource("2_track")
+name = "battle"
+stream = ExtResource("4_ajlku")
+metadata/_custom_type_script = "uid://cmbmhjkoijbm8"
+
+[sub_resource type="Resource" id="Resource_jq5by"]
+script = ExtResource("2_track")
+name = "chill"
+stream = ExtResource("5_twjsq")
+metadata/_custom_type_script = "uid://cmbmhjkoijbm8"
+
+[sub_resource type="Resource" id="Resource_37m4d"]
+script = ExtResource("2_track")
+name = "hype"
+stream = ExtResource("6_j5jcs")
+metadata/_custom_type_script = "uid://cmbmhjkoijbm8"
+
+[sub_resource type="Resource" id="Resource_jtjby"]
+script = ExtResource("2_track")
+name = "spiewanie"
+stream = ExtResource("7_ikbl3")
+metadata/_custom_type_script = "uid://cmbmhjkoijbm8"
 
 [resource]
 script = ExtResource("1_library")
+tracks = Array[ExtResource("2_track")]([SubResource("Resource_cvq1h"), SubResource("Resource_ovti1"), SubResource("Resource_jq5by"), SubResource("Resource_37m4d"), SubResource("Resource_jtjby")])

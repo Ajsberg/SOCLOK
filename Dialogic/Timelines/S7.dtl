@@ -1,3 +1,4 @@
+[background arg="res://Assets/UIArt/Brick wall.png" fade="0.0"]
 join Aqua right [animation="Fade In"]
 join Esther left [animation="Fade In"]
 Aqua: “What… were they? These people were talking to the floating head thing! But it wasn’t like We, it was flesh and stuff and it talked funny!”

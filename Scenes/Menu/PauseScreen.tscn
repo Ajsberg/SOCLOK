@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bp54mkripxbtm"]
+
+[ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="1_dj3b8"]
+[ext_resource type="Texture2D" uid="uid://kdfcjmbpdkl4" path="res://Assets/Icons/Arrow.svg" id="2_xdnda"]
+
+[node name="PauseScreen" type="Control" unique_id=658935767]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundPauseScreen" type="ColorRect" parent="." unique_id=1469005218]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.11764706)
+
+[node name="CenterContainer" type="CenterContainer" parent="BackgroundPauseScreen" unique_id=1619781344]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="BackgroundPauseScreen/CenterContainer" unique_id=2108822504]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dj3b8")
+theme_override_font_sizes/font_size = 66
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="BackgroundColour" type="ColorRect" parent="." unique_id=519873002]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 275.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6666667)
+
+[node name="CenterContainer" type="CenterContainer" parent="BackgroundColour" unique_id=666616950]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="MenuBox" type="VBoxContainer" parent="BackgroundColour/CenterContainer" unique_id=1433967280]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ButtonUnpause" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=673088641]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_dj3b8")
+theme_override_font_sizes/font_size = 40
+text = "Unpause"
+icon = ExtResource("2_xdnda")
+alignment = 0
+expand_icon = true
+
+[node name="ButtonSettings" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1214563698]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dj3b8")
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+icon = ExtResource("2_xdnda")
+alignment = 0
+expand_icon = true
+
+[node name="ButtonMainMenu" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1460253861]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dj3b8")
+theme_override_font_sizes/font_size = 40
+text = "Main Menu"
+icon = ExtResource("2_xdnda")
+alignment = 0
+expand_icon = true
+
+[node name="ButtonQuit" type="Button" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1939687866]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dj3b8")
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+icon = ExtResource("2_xdnda")
+alignment = 0
+expand_icon = true

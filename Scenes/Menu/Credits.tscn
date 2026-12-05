@@ -62,12 +62,12 @@ columns = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_6wcx4")
 theme_override_font_sizes/font_size = 45
-text = "Project Menager:"
+text = "Project Manager:"
 
 [node name="Osoba 1" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=1215686648]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Adolf Hitler"
+text = "TwT"
 
 [node name="Role 2" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=865056502]
 layout_mode = 2
@@ -78,7 +78,7 @@ text = "Lead Writer:"
 [node name="Osoba 2" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=244233659]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Adolf Hitler"
+text = "LimbicIndex"
 
 [node name="Role 3" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=283879644]
 layout_mode = 2
@@ -89,7 +89,7 @@ text = "Art Direction:"
 [node name="Osoba 3" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=74318148]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Adolf Hitler"
+text = "Suwiy"
 
 [node name="Role 4" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=546949545]
 layout_mode = 2
@@ -111,7 +111,7 @@ text = "UI Designer & Programmer:"
 [node name="Osoba 5" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=515161640]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Adolf Hitler"
+text = "Kodebeni"
 
 [node name="Label2" type="Label" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=590972578]
 layout_mode = 2
@@ -123,7 +123,7 @@ horizontal_alignment = 1
 [node name="Mati" type="Label" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=1776383743]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Mateusz Trześniewski"
+text = "Mx Labubix (Golden Labubu)"
 horizontal_alignment = 1
 
 [node name="Mati2" type="Label" parent="TextureRect/CenterContainer/VBoxContainer" unique_id=564142218]
@@ -144,4 +144,4 @@ grow_vertical = 0
 
 [node name="Label" type="Label" parent="TextureRect/CenterContainer2" unique_id=448035615]
 layout_mode = 2
-text = "Fonts: PixelPurl, EBGaramond. Third-party Assets: kenney.nl: UI Audio, Tiny Dungeon"
+text = "Fonts: PixelPurl, EBGaramond. Third-party Assets: kenney.nl: UI Audio, Tiny Dungeon, Xurai · Lucid (Free RPG Music Asset Pack)"

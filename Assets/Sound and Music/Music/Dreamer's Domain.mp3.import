@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cqlvhs4b4aaht"
+path="res://.godot/imported/Dreamer's Domain.mp3-b01d48db8c37237f10ccf55546420e11.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound and Music/Music/Dreamer's Domain.mp3"
+dest_files=["res://.godot/imported/Dreamer's Domain.mp3-b01d48db8c37237f10ccf55546420e11.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

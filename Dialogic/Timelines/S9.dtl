@@ -1,3 +1,4 @@
+[background arg="res://Assets/UIArt/Brick wall.png" fade="0.0"]
 join Esther left [animation="Fade In"]
 join Aqua right [animation="Fade In"]
 Esther: “And thus it is revealed. Despite their pleas, despite their struggles, fear runs at the heart of man. The trappings of flesh bind even those who think themselves just, in the currents of stagnancy.”
