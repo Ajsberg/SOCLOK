@@ -1,0 +1,277 @@
+[gd_scene format=3 uid="uid://crsu043xqyj1x"]
+
+[ext_resource type="Texture2D" uid="uid://doat1ioc8m714" path="res://Assets/UIArt/drewno.png" id="1_1yg4x"]
+[ext_resource type="Texture2D" uid="uid://d2pec5cxiqlyd" path="res://Assets/Icons/icon.svg" id="2_jebpe"]
+[ext_resource type="Texture2D" uid="uid://by7all1smpt5" path="res://Assets/Icons/playicon.svg" id="3_d17qk"]
+[ext_resource type="Texture2D" uid="uid://mvqw2e5gsty8" path="res://Assets/Icons/stopicon.svg" id="4_bl8xh"]
+[ext_resource type="Texture2D" uid="uid://yfn14qbeop31" path="res://Assets/Icons/Arrow 2.svg" id="4_dytbw"]
+[ext_resource type="Texture2D" uid="uid://dwy2byllurkxs" path="res://Assets/Icons/walutaicon.png" id="6_01wxb"]
+
+[node name="Tdui" type="Control" unique_id=984918853]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UITexture" type="TextureRect" parent="." unique_id=777136591]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_1yg4x")
+stretch_mode = 1
+
+[node name="UIColour" type="ColorRect" parent="UITexture" unique_id=32992455]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.46666667)
+
+[node name="TowerColour" type="Panel" parent="UITexture/UIColour" unique_id=1642856468]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -121.5
+offset_top = 72.0
+offset_right = 121.5
+offset_bottom = 489.0
+grow_horizontal = 2
+
+[node name="TowerGrid" type="GridContainer" parent="UITexture/UIColour/TowerColour" unique_id=1911935804]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 8.0
+offset_right = -5.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="Tower1" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1787307353]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower2" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=2062717118]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower3" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=406093522]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower4" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=271241838]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower5" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=706234255]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower6" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1815382633]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower7" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=334836009]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower8" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1235721686]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower9" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1971144614]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower10" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1521556849]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower11" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=768235824]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower12" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1473819888]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower13" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1698400815]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower14" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=1560441958]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="Tower15" type="TextureButton" parent="UITexture/UIColour/TowerColour/TowerGrid" unique_id=262042657]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("2_jebpe")
+stretch_mode = 0
+
+[node name="TopTDUI" type="Panel" parent="UITexture/UIColour" unique_id=788797688]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -7.0
+offset_bottom = 61.0
+grow_horizontal = 2
+
+[node name="StatsContainer" type="GridContainer" parent="UITexture/UIColour/TopTDUI" unique_id=1739675868]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = -5.0
+offset_bottom = 49.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(10, 10)
+theme_override_constants/h_separation = 5
+columns = 5
+
+[node name="TextureLife" type="TextureRect" parent="UITexture/UIColour/TopTDUI/StatsContainer" unique_id=2107040287]
+custom_minimum_size = Vector2(44, 44)
+custom_maximum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("6_01wxb")
+
+[node name="LabelLife" type="Label" parent="UITexture/UIColour/TopTDUI/StatsContainer" unique_id=2021580519]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "0"
+
+[node name="TextureMoney" type="TextureRect" parent="UITexture/UIColour/TopTDUI/StatsContainer" unique_id=2090851087]
+custom_maximum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("2_jebpe")
+
+[node name="LabelMoney" type="Label" parent="UITexture/UIColour/TopTDUI/StatsContainer" unique_id=307646420]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "0"
+
+[node name="RoundsContainer" type="VBoxContainer" parent="UITexture/UIColour/TopTDUI" unique_id=1131616556]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -52.0
+offset_top = -5.0
+offset_right = 7.0
+offset_bottom = 51.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-10, 6)
+theme_override_constants/separation = -12
+alignment = 1
+
+[node name="RoundsLabel" type="Label" parent="UITexture/UIColour/TopTDUI/RoundsContainer" unique_id=1352270012]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Rounds"
+horizontal_alignment = 1
+
+[node name="RoundsNumber" type="Label" parent="UITexture/UIColour/TopTDUI/RoundsContainer" unique_id=1539266384]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+text = "0/0"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="UITexture/UIColour" unique_id=706676732]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -94.0
+offset_right = -13.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="NavigationContainer" type="HBoxContainer" parent="UITexture/UIColour/Panel" unique_id=299590295]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -117.0
+offset_top = -32.0
+offset_right = 117.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Play_PauseButton" type="TextureButton" parent="UITexture/UIColour/Panel/NavigationContainer" unique_id=521139942]
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("3_d17qk")
+texture_pressed = ExtResource("4_bl8xh")
+stretch_mode = 0
+
+[node name="BackMenuButton" type="Button" parent="UITexture/UIColour/Panel/NavigationContainer" unique_id=1142652084]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Back to Menu"
+icon = ExtResource("4_dytbw")
+expand_icon = true
