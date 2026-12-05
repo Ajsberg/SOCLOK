@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogicGlossary" format=3 uid="uid://ug134tqc1x8u"]
+
+[ext_resource type="Script" uid="uid://80elcodyqohb" path="res://addons/dialogic/Modules/Glossary/glossary_resource.gd" id="1_2ktln"]
+
+[resource]
+script = ExtResource("1_2ktln")
+entries = {
+"Esther": {
+"case_sensitive": true,
+"color": Color(0.48235294, 0.1764706, 0.88235295, 1),
+"enabled": false,
+"name": "Esther",
+"text": ""
+}
+}

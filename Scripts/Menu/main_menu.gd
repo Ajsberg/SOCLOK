@@ -12,6 +12,7 @@ extends Control
 const GAME_SCENE := "res://Scenes/Game/Game.tscn"
 const SETTINGS_SCENE := "res://Scenes/Menu/SettingsMenu.tscn"
 const VN_SCENE := "res://Scenes/Story/Story1.tscn"
+const CREDITS_SCENE := "res://Scenes/Menu/Credits.tscn"
 
 
 func _ready() -> void:
@@ -20,6 +21,7 @@ func _ready() -> void:
 	%ButtonPlay.pressed.connect(_on_button_play_pressed)
 	%ButtonSettings.pressed.connect(_on_button_settings_pressed)
 	%ButtonQuit.pressed.connect(_on_button_quit_pressed)
+	%ButtonCredits.pressed.connect(_on_button_credits_pressed)
 
 
 func _on_button_play_pressed() -> void:
@@ -29,6 +31,10 @@ func _on_button_play_pressed() -> void:
 
 func _on_button_settings_pressed() -> void:
 	_change_scene(SETTINGS_SCENE)
+
+
+func _on_button_credits_pressed() -> void:
+	_change_scene(CREDITS_SCENE)
 
 
 func _on_button_quit_pressed() -> void:
