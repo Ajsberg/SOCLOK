@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bwkc0fmw3j6dn"]
 
 [ext_resource type="Script" uid="uid://bt0eh36mtrriw" path="res://Scripts/Menu/settings_menu.gd" id="1_o4h48"]
+[ext_resource type="Texture2D" uid="uid://yfn14qbeop31" path="res://Assets/Icons/Arrow 2.svg" id="2_8oxvb"]
+[ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="2_u07pp"]
+[ext_resource type="Texture2D" uid="uid://3hprfsyx6g74" path="res://Assets/Icons/Restart.svg" id="3_7876s"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o4h48"]
 
@@ -28,10 +31,9 @@ metadata/_edit_lock_ = true
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 221.0
+offset_right = 275.0
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6666667)
-metadata/_edit_lock_ = true
 
 [node name="CenterContainer" type="CenterContainer" parent="BackgroundColour" unique_id=2109842162]
 layout_mode = 1
@@ -48,6 +50,7 @@ theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=639201931]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u07pp")
 theme_override_font_sizes/font_size = 40
 text = "Settings"
 horizontal_alignment = 1
@@ -98,12 +101,18 @@ layout_mode = 2
 
 [node name="ButtonBack" type="Button" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer2" unique_id=394482048]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
-text = "Back to Menu"
+text = "Back"
+icon = ExtResource("2_8oxvb")
 alignment = 0
+expand_icon = true
 
 [node name="ButtonReset" type="Button" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer2" unique_id=1763897016]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 text = "Reset"
+icon = ExtResource("3_7876s")
 alignment = 0
+expand_icon = true
