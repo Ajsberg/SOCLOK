@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://by7all1smpt5" path="res://Assets/Icons/playicon.svg" id="5_xb4l0"]
 [ext_resource type="Texture2D" uid="uid://mvqw2e5gsty8" path="res://Assets/Icons/stopicon.svg" id="6_2ennb"]
 [ext_resource type="Texture2D" uid="uid://yfn14qbeop31" path="res://Assets/Icons/Arrow 2.svg" id="7_g61wy"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/HP.png" id="3_g35gs"]
 
 [node name="Tdui" type="Control" unique_id=984918853]
 layout_mode = 3
