@@ -1,10 +1,11 @@
 [background arg="res://Assets/UIArt/Brick wall.png" fade="0.0"]
+join Aqua right [animation="Fade In"]
 join Elijah center
+update Elijah [animation="Shake X"]
 Elijah: “What the hell is that!!??”
 join Bromkworth left [animation="Fade In"]
 update Bromkworth [animation="Shake X"]
 Bromkworth: “Hold that crossbow steady boy! Or else I’ll be the one you should fear.”
-join Aqua right [animation="Fade In"]
 Aqua: “Hi guys! Woah those are big things you are holding!”
 join Verity leftmost [animation="Slide From Left"]
 Verity: “Shush! Ya hear that? The sprites draw close.”
