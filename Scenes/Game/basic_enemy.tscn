@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://u782ep4ske53"]
+
+[ext_resource type="Script" uid="uid://bfipa4opcp5ib" path="res://Scenes/Game/basic_enemy.gd" id="1_ohti2"]
+[ext_resource type="Texture2D" uid="uid://274dxjhu3mgo" path="res://Assets/Art/Sprites/Tiles/tile_0108.png" id="2_u1jri"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mayyj"]
+radius = 5.0990195
+
+[node name="BasicEnemy" type="PathFollow2D" unique_id=445248590]
+rotates = false
+loop = false
+script = ExtResource("1_ohti2")
+
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=837420289]
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1830513448]
+texture = ExtResource("2_u1jri")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=1100749115]
+shape = SubResource("CircleShape2D_mayyj")
