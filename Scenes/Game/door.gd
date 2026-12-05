@@ -2,6 +2,7 @@ extends Node2D
 class_name Door
 
 signal destroyed
+var _dead := false
 
 @export var max_hp := 100
 var hp := 100
@@ -17,7 +18,8 @@ func take_damage(amount: int) -> void:
 	hp = maxi(hp - amount, 0)
 	print("Door HP: ", hp)
 	_update_bar()
-	if hp <= 0:
+	if hp <= 0 and not _dead:
+		_dead = true
 		destroyed.emit()
 
 func _update_bar() -> void:

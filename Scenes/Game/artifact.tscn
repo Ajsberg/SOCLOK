@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://d16mrgfikqlca"]
 
 [ext_resource type="Script" uid="uid://1euwc4ujsida" path="res://Scenes/Game/artifact.gd" id="1_vudh3"]
+[ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="2_wog87"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wog87"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i18x6"]
+bg_color = Color(1, 0, 0, 1)
 
 [node name="Artifact" type="Node2D" unique_id=1133154221]
 script = ExtResource("1_vudh3")
@@ -8,3 +15,26 @@ script = ExtResource("1_vudh3")
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=978860854]
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1508866176]
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1177231752]
+offset_left = -33.0
+offset_top = -22.0
+offset_right = 31.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_wog87")
+theme_override_styles/fill = SubResource("StyleBoxFlat_i18x6")
+show_percentage = false
+
+[node name="Value" type="Label" parent="HealthBar" unique_id=278831805]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 10.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_wog87")
+theme_override_font_sizes/font_size = 12
+text = "30/30"
+horizontal_alignment = 1
+vertical_alignment = 1
