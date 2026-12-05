@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dj7aj3dm0qcto"]
 
 [ext_resource type="Script" uid="uid://bqnnhurccuigu" path="res://Scripts/Globals/music_starter.gd" id="1_rdw05"]
+[ext_resource type="PackedScene" uid="uid://dmvg52460ftpw" path="res://Scenes/Game/basic_td.tscn" id="2_gwu2e"]
 
 [node name="Game" type="Node2D" unique_id=2119939148]
+position = Vector2(41, 0)
 
 [node name="MusicNode" type="Node" parent="." unique_id=256025352]
 script = ExtResource("1_rdw05")
 loop_song = true
+
+[node name="BasicTD" parent="." unique_id=45037 instance=ExtResource("2_gwu2e")]
