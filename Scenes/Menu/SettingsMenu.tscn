@@ -51,8 +51,8 @@ theme_override_constants/separation = 12
 [node name="Label" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=639201931]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_u07pp")
-theme_override_font_sizes/font_size = 40
-text = "Settings"
+theme_override_font_sizes/font_size = 66
+text = " Settings "
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=715471130]
@@ -67,11 +67,15 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_o4h48")
 [node name="Label" type="Label" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer" unique_id=1360291702]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_u07pp")
+theme_override_font_sizes/font_size = 30
 text = "Borderless"
 
 [node name="MasterLabel" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1354002438]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u07pp")
+theme_override_font_sizes/font_size = 30
 text = "Master Volume:"
 
 [node name="HSliderMaster" type="HSlider" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=1338002725]
@@ -81,6 +85,8 @@ layout_mode = 2
 [node name="MusicLabel" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=643904344]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u07pp")
+theme_override_font_sizes/font_size = 30
 text = "Music Volume:"
 
 [node name="HSliderMusic" type="HSlider" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=665450943]
@@ -90,6 +96,8 @@ layout_mode = 2
 [node name="SFXLabel" type="Label" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=2031695713]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u07pp")
+theme_override_font_sizes/font_size = 30
 text = "SFX Volume:"
 
 [node name="HSliderSFX" type="HSlider" parent="BackgroundColour/CenterContainer/MenuBox" unique_id=645618016]
@@ -101,8 +109,11 @@ layout_mode = 2
 
 [node name="ButtonBack" type="Button" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer2" unique_id=394482048]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 0)
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u07pp")
+theme_override_font_sizes/font_size = 35
 text = "Back"
 icon = ExtResource("2_8oxvb")
 alignment = 0
@@ -110,8 +121,10 @@ expand_icon = true
 
 [node name="ButtonReset" type="Button" parent="BackgroundColour/CenterContainer/MenuBox/HBoxContainer2" unique_id=1763897016]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u07pp")
+theme_override_font_sizes/font_size = 35
 text = "Reset"
 icon = ExtResource("3_7876s")
 alignment = 0

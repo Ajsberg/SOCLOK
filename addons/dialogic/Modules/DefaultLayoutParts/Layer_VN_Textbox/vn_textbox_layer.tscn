@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b0rpqfg4fhebk" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Textbox/next.svg" id="6_uch03"]
 [ext_resource type="Script" uid="uid://bak74s0kcr0ao" path="res://addons/dialogic/Modules/Text/node_name_label.gd" id="7_bi7sh"]
 [ext_resource type="StyleBox" uid="uid://m7gyepkysu83" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Textbox/vn_textbox_name_label_panel.tres" id="9_yg8ig"]
+[ext_resource type="Script" uid="uid://dhw2gv5mfpuhh" path="res://Scripts/DialogicCustomScripts/name_hover.gd" id="10_4gjjb"]
 
 [sub_resource type="Animation" id="Animation_au0a2"]
 length = 0.001
@@ -326,6 +327,7 @@ offset_right = 9.0
 offset_bottom = -25.0
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("9_yg8ig")
+script = ExtResource("10_4gjjb")
 metadata/_edit_layout_mode = 1
 metadata/_edit_use_custom_anchors = true
 metadata/_edit_group_ = true
