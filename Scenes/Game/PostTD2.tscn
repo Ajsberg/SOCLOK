@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b5qdgr53ypfkd" path="res://Scenes/Game/VnPostTD2.gd" id="1_3rcea"]
+
+[node name="PostTD2" type="Node" unique_id=1525366240]
+script = ExtResource("1_3rcea")

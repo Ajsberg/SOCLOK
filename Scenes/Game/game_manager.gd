@@ -5,7 +5,7 @@ signal money_changed(money: int)
 signal kills_changed(kills: int)
 signal wave_changed(current: int, total: int)
 
-@export var starting_money := 40
+@export var starting_money := 80
 var money := 0
 var kills := 0
 var wave := 0

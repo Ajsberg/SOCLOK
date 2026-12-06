@@ -1,10 +1,22 @@
 extends Node
 
-const GAME_SCENE := "res://Scenes/Game/Game.tscn"
+## Segmenty Visual Novel grane po kolei przed pierwszym poziomem TD.
+const TIMELINES: Array[String] = ["S1", "S2", "S3", "S4"]
+const NEXT_SCENE := "res://Scenes/Game/Game.tscn"
+
+var _index := 0
 
 func _ready() -> void:
 	Dialogic.timeline_ended.connect(_on_timeline_ended)
-	Dialogic.start("S1")
+	_start_next()
+
+func _start_next() -> void:
+	if _index >= TIMELINES.size():
+		_index = 0
+		get_tree().change_scene_to_file(NEXT_SCENE)
+		return
+	Dialogic.start(TIMELINES[_index])
+	_index += 1
 
 func _on_timeline_ended() -> void:
-	get_tree().change_scene_to_file(GAME_SCENE)
+	_start_next.call_deferred()

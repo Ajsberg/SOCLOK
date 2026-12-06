@@ -14,6 +14,8 @@ var junction := 0.0
 var route: Path2D = null
 var board: BasicTD = null
 var is_dead := false
+var is_boss := false
+var _flash_tween: Tween = null
 
 func use_branch(b: Path2D) -> void:
 	branch = b
@@ -53,6 +55,8 @@ func take_damage(amount: int) -> void:
 	health -= amount
 	if health <= 0:
 		die()
+	else:
+		_flash_red()
 
 func die() -> void:
 	if is_dead:
@@ -61,3 +65,35 @@ func die() -> void:
 	if board != null and board.game != null:
 		board.game.register_kill(gold_reward)
 	queue_free()
+
+func _flash_red() -> void:
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	$Enemy.modulate = Color(1, 0.3, 0.3, 1)
+	_flash_tween = create_tween()
+	_flash_tween.tween_interval(0.08)
+	_flash_tween.tween_callback(func() -> void: $Enemy.modulate = Color.WHITE)
+	
+func make_boss(radius := 12.0, tex: Texture2D = null) -> void:
+	is_boss = true
+	health = 1500
+	door_damage = 34
+	gold_reward = 60
+	speed *= 0.5
+	if tex != null:
+		sprite_2d.texture = tex
+		sprite_2d.scale = Vector2.ONE * ((radius * 2.0) / maxf(float(tex.get_width()), float(tex.get_height())))
+	else:
+		sprite_2d.texture = null
+		sprite_2d.scale = Vector2.ONE
+		var poly := Polygon2D.new()
+		var pts := PackedVector2Array()
+		for i in 32:
+			pts.append(Vector2.RIGHT.rotated(TAU * float(i) / 32.0) * radius)
+		poly.polygon = pts
+		poly.color = Color(0.85, 0.15, 0.15, 1)
+		poly.antialiased = true
+		$Enemy.add_child(poly)
+	var shape := CircleShape2D.new()
+	shape.radius = radius
+	($Enemy/CollisionShape2D as CollisionShape2D).shape = shape
