@@ -1,5 +1,7 @@
 extends Node
-## Plays background music for the scene this node sits in.
+## Plays background music for the scene this node sits in - and the music keeps
+## playing after this scene is unloaded, because the playlist is run by the global
+## music player (SoundController), not by this node.
 ##
 ## The node has no visuals and no logic of its own: it is simply the place where
 ## you write "this scene uses this song" in the Inspector, so song paths never
@@ -34,6 +36,19 @@ extends Node
 ##     [1]  game       <- plays when menu ends
 ##
 ## The rows play once each, in order, and "Fade Seconds" is used between them.
+##
+## ---------------------------------------------------------------------------
+## A PLAYLIST OUTLIVES ITS SCENE
+## ---------------------------------------------------------------------------
+##
+## The list is not run by this node: it is handed to the SoundController autoload
+## as soon as the scene starts. An autoload lives as long as the game does, so the
+## playlist keeps going after this scene is unloaded - a song that ends in the
+## next scene still moves on to the next row, even when that scene has no
+## MusicNode at all.
+##
+## The next MusicNode to start a playlist takes the music over (menu -> game ->
+## menu), and every scene without one simply inherits what is already playing.
 ##
 ## ---------------------------------------------------------------------------
 ## LOOP AND SHUFFLE
@@ -88,100 +103,15 @@ extends Node
 ## playlist starts over. Has no effect on a one-row list.
 @export var shuffle: bool = false
 
-## The playlist rows in the order they will play (plain 0, 1, 2, ... or shuffled).
-var _order: Array[int] = []
-## Where we are inside _order; -1 means "no playlist running".
-var _position := -1
-
-
 ## The SoundController autoload already exists before any scene starts, so it can
-## be called directly by name. play_music() ignores a song that is already
-## playing, which is what makes menu -> settings -> menu seamless.
+## be called directly by name.
+##
+## This node keeps no state of its own: it says "this scene plays this list" once
+## and is done. The playlist itself lives in the autoload, which is the only
+## reason it survives the scene change.
 func _ready() -> void:
 	# No list at all: this node leaves the music exactly as it is.
 	if playlist.is_empty():
 		return
-	SoundController.track_finished.connect(_on_track_finished)
-	_start_playlist()
-
-
-## Builds or restores the playing order and starts the row it points at.
-##
-## start_over = false (a scene just loaded): if this playlist was already playing
-## before, its order and position are reused, so entering the scene again neither
-## shuffles nor restarts anything.
-##
-## start_over = true (the last row finished and Loop Song is on): a new order is
-## picked - the only moment where the shuffle actually changes.
-func _start_playlist(start_over: bool = false) -> void:
-	var key := "|".join(playlist)
-
-	if start_over:
-		SoundController.forget_playlist(key)
-
-	var saved := {} if start_over else SoundController.recall_playlist(key)
-	if saved.is_empty():
-		# Remember the song that just played, before the old order is thrown away.
-		var last_played := ""
-		if _position >= 0 and _position < _order.size():
-			last_played = playlist[_order[_position]]
-
-		_order.clear()
-		for i in playlist.size():
-			_order.append(i)
-
-		if shuffle:
-			_order.shuffle()
-			# A shuffled list should not begin with the song that just finished:
-			# to the ear that sounds like the shuffle is broken.
-			if playlist.size() > 1 and playlist[_order[0]] == last_played:
-				var swap_to := 1 + randi() % (playlist.size() - 1)
-				var first := _order[0]
-				_order[0] = _order[swap_to]
-				_order[swap_to] = first
-
-		_position = 0
-	else:
-		# Carry on exactly where the music was when the old scene was left.
-		_order.assign(saved["order"])
-		_position = saved["position"]
-
-	_play_current_row()
-
-
-## Plays the row _position points at.
-##
-## A one-row list with "Loop Song" on is played with the stream's own loop flag,
-## which repeats the song with no gap. A longer list must not loop a single song,
-## because it would never end and the next row would never be reached.
-##
-## Saving the position here (instead of only when a round starts) keeps the memory
-## correct when the scene is left right after a song changed.
-func _play_current_row() -> void:
-	SoundController.remember_playlist("|".join(playlist), _order, _position)
-	var single_song := playlist.size() == 1 and loop_song
-	SoundController.play_music(playlist[_order[_position]], maxf(fade_seconds, 0.0), single_song)
-
-
-## SoundController reports every song that ends. This moves to the next row, and
-## then either starts the list over (Loop Song on) or stops (Loop Song off).
-func _on_track_finished(ended_track: String) -> void:
-	# Not running a playlist, or somebody else changed the music? Leave it alone.
-	if _position < 0 or _position >= _order.size():
-		return
-	if playlist[_order[_position]] != ended_track:
-		return
-
-	# More rows left in this round: just move on.
-	if _position + 1 < _order.size():
-		_position += 1
-		_play_current_row()
-		return
-
-	# Last row finished: start the playlist over, or stop for good.
-	if loop_song:
-		_start_playlist(true)
-	else:
-		# Nothing plays now, so the next scene starts a new round (and shuffles).
-		_position = -1
-		SoundController.forget_playlist("|".join(playlist))
+	# maxf() keeps a negative Inspector value from becoming a negative fade time.
+	SoundController.start_playlist(playlist, maxf(fade_seconds, 0.0), loop_song, shuffle)

@@ -25,6 +25,10 @@ extends Node
 ## So adding a song never means editing a script, and every song lives in one
 ## place: the MusicLibrary resource.
 ##
+## A playlist lives in this autoload, not in the scene that started it: the rows
+## keep coming after a scene change, in scenes that have no MusicNode at all,
+## until another MusicNode starts a playlist of its own.
+##
 ## ---------------------------------------------------------------------------
 ## HOW THE BUTTON SOUND WORKS (section 1, nothing to wire by hand)
 ## ---------------------------------------------------------------------------
@@ -106,7 +110,8 @@ func play_ui_click() -> void:
 ## Emitted when a song reaches its natural end. A looping song never reaches it,
 ## and a song that is stopped (stop_music() or the fade-out half of a crossfade)
 ## does not report either - so this signal really means "the song is over".
-## music_starter.gd listens to it to play the next song of its playlist.
+## The playlist of section 3 advances its own rows when a song ends; the signal
+## stays in case something else wants to know that a song just finished.
 signal track_finished(track: String)
 
 ## Every song the game can play lives in one resource file:
@@ -138,6 +143,23 @@ var _playlist_memory := {}
 ## True while the music is paused. Kept as a flag so that a song starting during
 ## a pause also starts paused (for example after a scene change).
 var _music_paused := false
+
+## The playlist that is running right now. It lives here, in the autoload, and not
+## in the scene: a scene node is freed when the next scene loads, together with
+## everything it was listening to, so a playlist kept there would stop advancing
+## while the song itself kept playing.
+var _playlist_tracks: Array[String] = []
+## The rows in the order they play (plain 0, 1, 2, ... or shuffled).
+var _playlist_order: Array[int] = []
+## Which entry of _playlist_order is playing; -1 means "no playlist running".
+var _playlist_position := -1
+## What makes the running playlist recognisable: its row names joined together.
+var _playlist_key := ""
+## The settings of the running playlist, taken from the MusicNode that started
+## it, so the next row fades the same way and follows the same loop rules.
+var _playlist_fade := 1.0
+var _playlist_loop := false
+var _playlist_shuffle := false
 
 
 ## Plays a track from the MusicLibrary, crossfading from whatever is playing.
@@ -205,10 +227,15 @@ func play_music(track: String, fade_seconds: float = 1.0, loop_song: bool = fals
 ## Fades the song that is playing down to silence and forgets it, so the next
 ## play_music() starts from the beginning again.
 ##
+## The playlist is dropped as well: a stopped song must not jump back in later.
+##
 ##   SoundController.stop_music()       # 1 second fade
 ##   SoundController.stop_music(1.5)    # custom fade
 func stop_music(fade_seconds: float = 1.0) -> void:
 	_current_track = ""
+	# A stopped song also ends the playlist, so it cannot continue later.
+	_playlist_position = -1
+	forget_playlist(_playlist_key)
 	if _active_music == null:
 		return
 	_kill_music_fade()
@@ -273,7 +300,10 @@ func _connect_music_players() -> void:
 ## was just faded out stays silent about it.
 func _on_music_player_finished(player: AudioStreamPlayer) -> void:
 	if player == _active_music and not _current_track.is_empty():
-		track_finished.emit(_current_track)
+		# Remember the name before the playlist swaps it for the next song.
+		var ended := _current_track
+		track_finished.emit(ended)
+		_advance_playlist(ended)
 
 
 ## Sets the loop flag of the stream a player is about to use.
@@ -314,3 +344,124 @@ func recall_playlist(key: String) -> Dictionary:
 ## shuffles a new order when Shuffle is on).
 func forget_playlist(key: String) -> void:
 	_playlist_memory.erase(key)
+
+
+# ============================================================
+# SECTION 3 - PLAYLIST (keeps running across scene changes)
+# ============================================================
+
+## Starts a playlist, or keeps the one that is already running. Called by
+## music_starter.gd from every scene whose MusicNode has rows in it.
+##
+## The playlist lives here, in the autoload, for one reason: a scene node is freed
+## on every scene change, so a playlist kept in the scene would stop advancing as
+## soon as the next scene loads - while the song itself keeps playing. From here
+## on the rows keep coming in ANY scene, including scenes with no MusicNode.
+##
+##   SoundController.start_playlist(["battle", "hype"])           # once, 1 s fade
+##   SoundController.start_playlist(["menu", "chill"], 2.0, true) # looping list
+##
+## The same list that is already running changes nothing (only the fade/loop/
+## shuffle settings are refreshed), which is what keeps the music seamless when a
+## scene is entered again (menu -> settings -> menu) or reloaded (Game Over ->
+## Restart). A different list simply takes over: its first row fades in over the
+## song that was playing - that is how the menu playlist becomes the game one.
+func start_playlist(tracks: Array[String], fade_seconds: float = 1.0, loop_song: bool = false, shuffle: bool = false) -> void:
+	# No rows: this scene has nothing to say about the music, leave it alone.
+	if tracks.is_empty():
+		return
+
+	var key := "|".join(tracks)
+
+	# The list that is already running: keep the song and the position, only take
+	# the (possibly edited) settings of this node.
+	if key == _playlist_key and _playlist_position >= 0:
+		_playlist_fade = maxf(fade_seconds, 0.0)
+		_playlist_loop = loop_song
+		_playlist_shuffle = shuffle
+		return
+
+	# A new list takes the music over from its first row.
+	_playlist_tracks.assign(tracks)
+	_playlist_fade = maxf(fade_seconds, 0.0)
+	_playlist_loop = loop_song
+	_playlist_shuffle = shuffle
+	_playlist_key = key
+
+	var saved := recall_playlist(key)
+	if saved.is_empty():
+		_build_playlist_order()
+		_playlist_position = 0
+	else:
+		# The same list played before: carry on where it was left, without
+		# shuffling a fresh order.
+		_playlist_order.assign(saved["order"])
+		_playlist_position = saved["position"]
+
+	_play_playlist_row()
+
+
+## Builds a playing order for a new round: plain 0, 1, 2, ... or a shuffled one.
+##
+## A shuffled round does not begin with the song that just finished - to the ear
+## that sounds like the shuffle is broken.
+func _build_playlist_order() -> void:
+	var last_played := _current_track
+
+	_playlist_order.clear()
+	for i in _playlist_tracks.size():
+		_playlist_order.append(i)
+
+	if not _playlist_shuffle:
+		return
+
+	_playlist_order.shuffle()
+	if _playlist_tracks.size() > 1 and _playlist_tracks[_playlist_order[0]] == last_played:
+		var swap_to := 1 + randi() % (_playlist_tracks.size() - 1)
+		var first := _playlist_order[0]
+		_playlist_order[0] = _playlist_order[swap_to]
+		_playlist_order[swap_to] = first
+
+
+## Plays the row _playlist_position points at.
+##
+## A one-row list with Loop Song on is played with the stream's own loop flag, so
+## it repeats with no gap at all. A longer list must not loop a single song,
+## because it would never end and the next row would never be reached.
+##
+## Saving the position here (instead of only when a round starts) keeps the memory
+## correct when the scene is left right after a song changed.
+func _play_playlist_row() -> void:
+	remember_playlist(_playlist_key, _playlist_order, _playlist_position)
+	var single_song := _playlist_tracks.size() == 1 and _playlist_loop
+	play_music(_playlist_tracks[_playlist_order[_playlist_position]], _playlist_fade, single_song)
+
+
+## Moves the playlist on when a song reaches its end. Runs for every finished
+## song but only acts when the song that ended is the row the playlist waits for,
+## so music started by hand is never cut short by the playlist.
+func _advance_playlist(ended_track: String) -> void:
+	# Not running a playlist, or somebody else changed the music? Leave it alone.
+	if _playlist_position < 0 or _playlist_position >= _playlist_order.size():
+		return
+	if _playlist_tracks[_playlist_order[_playlist_position]] != ended_track:
+		return
+
+	# More rows left in this round: just move on.
+	if _playlist_position + 1 < _playlist_order.size():
+		_playlist_position += 1
+		_play_playlist_row()
+		return
+
+	# Last row finished: start the list over, or stop for good.
+	if not _playlist_loop:
+		# Nothing plays now, so the next scene starts a new round (and shuffles).
+		_playlist_position = -1
+		forget_playlist(_playlist_key)
+		return
+
+	# Loop Song on: a new order (a new shuffle) and back to the first row.
+	forget_playlist(_playlist_key)
+	_build_playlist_order()
+	_playlist_position = 0
+	_play_playlist_row()
