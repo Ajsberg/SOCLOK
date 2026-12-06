@@ -8,7 +8,7 @@ join Preebitty leftmost
 Preebitty: “Ooourghhh”
 Treebitty: “It speaks of the eyes outside, a reminder of grave expectations placed upon us.”
 Seer: The floating head chattered inanely, staring at the ground. The group turned towards it, there was no avail of comprehension, yet they trusted their own judgement.
-join Freebitty rightmost [mirrored="true"]
+join Freebitty right [mirrored="true"]
 Freebitty: “Whatever accursed energy lingers at this place I do not trust it. Inside, it will be labyrinthian.”
 Kneebitty: “The more to explore the better, if nothing else we will leave these god forsaken grounds with haste. All the better, my feet hurt from wading through bones.”
 Preebitty: “Ooooourgghhhh!”
