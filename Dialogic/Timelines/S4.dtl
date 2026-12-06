@@ -30,3 +30,5 @@ Aquanton: “You fools, we will converse until the time of your flesh passes and
 Bromkworth: “Now, that will be enough. Hand me that crossbow L! They can’t overrun us!”
 [i]Whoosh! Thunk[/i]
 Aqua: “Woah! Why do you send arrows Our way?! Fine, if you do not want to talk, taste the flames of the Stillcurrent!”
+leave Aquanton [animation="Fade Out"]
+leave Aqua [animation="Fade Out"]

@@ -2,12 +2,13 @@
 Seer: A grand sort of curiosity festered like a wound. Interest not quite scholarly, yet investigative all the same; a group of, in truth, little more than mercenaries emerged from the grove covering the side of the hill. An inquisitive bunch, one after another scribbling something in their notebooks as they scanned their surroundings.
 join Kneebitty center
 Kneebitty: “Faster brothers, lest the clues evade us! I see the entrance.”
-join Treebitty center
+join Treebitty left
 Treebitty: “Perhaps if you were not of such small posture you would see it earlier brother. Worry not, there can be no other entry. If the bandits disappeared from here, it stands to reason that we would be privy to their exit.”
-join Preebitty center
+join Preebitty leftmost
 Preebitty: “Ooourghhh”
 Treebitty: “It speaks of the eyes outside, a reminder of grave expectations placed upon us.”
 Seer: The floating head chattered inanely, staring at the ground. The group turned towards it, there was no avail of comprehension, yet they trusted their own judgement.
+join Freebitty rightmost [mirrored="true"]
 Freebitty: “Whatever accursed energy lingers at this place I do not trust it. Inside, it will be labyrinthian.”
 Kneebitty: “The more to explore the better, if nothing else we will leave these god forsaken grounds with haste. All the better, my feet hurt from wading through bones.”
 Preebitty: “Ooooourgghhhh!”
