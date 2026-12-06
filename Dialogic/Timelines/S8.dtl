@@ -24,5 +24,5 @@ Aqua: “R-Reall…”
 update Freebitty [animation="Shake X" wait="true" mirrored="true"]
 update Freebitty [animation="Shake X" mirrored="false"]
 leave Freebitty [animation="Slide Out Down"]
-join Esther center [animation="Fade In"]
+join Esther center [animation="Slide In Up"]
 Esther: “Alas, I’ve had enough of this meaningless exchange.”
