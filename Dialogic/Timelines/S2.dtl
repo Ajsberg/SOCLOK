@@ -5,7 +5,7 @@ Esther: “My name is Esther, the Keeper of this sacred ground.”
 join Aqua right [animation="Fade In"]
 Aqua: “A-Aqua? But…”
 Esther: “Your confusion is understandable, yet there is little time to waste. Grievous matters require our attention;”
-Esther: “Ignorant filth gathers at the gates. Go, dispose of them before they spread like cockroaches.”
+Esther: “Ignorant filth gathers at the gates. Go, dispose of them before they spread like cockroaches.
 update Aqua [animation="Shake X"]
 Aqua: “What are you talking about? This isn’t what We’re supposed to be doing!”
 Esther: “Ah, but I assure you that it is. You were made specifically for this, after all. There is little reason to avert your gaze from the purpose given to you by the Stillcurrent itself.”

@@ -1,15 +1,15 @@
-[background arg="res://Assets/UIArt/Brick wall.png" fade="0.0"]
-Seer: A grand curiosity festered. Interest not scholarly, yet investigative; a group of, in truth, little more than mercenaries emerged from the grove covering the side of the hill. An inquisitive bunch, one after another scribbling something in their notebooks as they scanned their surroundings.
+[background arg="res://Assets/UIArt/bg_out.png" fade="0.0"]
+Seer: A grand sort of curiosity festered like a wound. Interest not quite scholarly, yet investigative all the same; a group of, in truth, little more than mercenaries emerged from the grove covering the side of the hill. An inquisitive bunch, one after another scribbling something in their notebooks as they scanned their surroundings.
 join Kneebitty center
 Kneebitty: “Faster brothers, lest the clues evade us! I see the entrance.”
 join Treebitty center
-Treebitty: “Perhaps if you were not of such small posture you would see it earlier brother. Worry not, there can be no exit, if the bandits disappeared here then we would be privy to their exit.”
+Treebitty: “Perhaps if you were not of such small posture you would see it earlier brother. Worry not, there can be no other entry. If the bandits disappeared from here, it stands to reason that we would be privy to their exit.”
 join Preebitty center
 Preebitty: “Ooourghhh”
-Treebitty: “It speaks of the eyes outside, a reminder of expectations placed upon us.”
-Seer: The floating head chattered staring at the ground, the group turned towards it, there was no avail of comprehension, yet they trusted their own judgement.
+Treebitty: “It speaks of the eyes outside, a reminder of grave expectations placed upon us.”
+Seer: The floating head chattered inanely, staring at the ground. The group turned towards it, there was no avail of comprehension, yet they trusted their own judgement.
 Freebitty: “Whatever accursed energy lingers at this place I do not trust it. Inside, it will be labyrinthian.”
-Kneebitty: “The more to explore the better, if for naught else we will leave these god forsaken bones here, my feet hurt from walking on them.”
+Kneebitty: “The more to explore the better, if nothing else we will leave these god forsaken grounds with haste. All the better, my feet hurt from wading through bones.”
 Preebitty: “Ooooourgghhhh!”
 Treebitty: “The Proprietario despises them too, let us proceed.”
 Freebitty: “We promised the farmers to bring the word. Do not forget our pledge brothers.”
@@ -20,5 +20,5 @@ Treebitty: “It says\: true.”
 Freebitty: “But, Traduttore, are we not to lead them? Their trust lies with us, we should not squander it. As for the pledge, the town depends on us. We ensure they are free to wander amidst the fields. Let us find the thieves.”
 Seer: But the men have already entered, yells and groans have soon reached the ears of the translator’s retinue. The sun was burning bright that day.
 Preebitty: “Ouuuurghhh.”
-Treebitty: “Unsheath your blades brothers of mine, ancient demons haunt the place, drive them out. Bring back whoever you can. Gather every tome you find, for the band.”
+Treebitty: Unsheath your blades brothers of mine, ancient demons haunt the place, drive them out. Bring back whoever you can. Gather every tome you find, for the band!”
 Kneebitty: “Ahaha! Finally, the last to solve the riddle gets the leftovers!”

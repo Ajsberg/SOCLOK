@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bt0eh36mtrriw" path="res://Scripts/Menu/settings_menu.gd" id="1_o4h48"]
 [ext_resource type="Texture2D" uid="uid://yfn14qbeop31" path="res://Assets/Icons/Arrow 2.svg" id="2_8oxvb"]
+[ext_resource type="Texture2D" uid="uid://orjtipuxhs25" path="res://Assets/UIArt/menubackground.png" id="2_gex7d"]
 [ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="2_u07pp"]
 [ext_resource type="Texture2D" uid="uid://3hprfsyx6g74" path="res://Assets/Icons/Restart.svg" id="3_7876s"]
 
@@ -23,8 +24,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-expand_mode = 1
-stretch_mode = 1
+texture = ExtResource("2_gex7d")
+expand_mode = 3
 metadata/_edit_lock_ = true
 
 [node name="BackgroundColour" type="ColorRect" parent="." unique_id=1492751182]

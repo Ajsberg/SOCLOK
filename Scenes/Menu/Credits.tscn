@@ -3,6 +3,8 @@
 [ext_resource type="FontFile" uid="uid://bgmi1urhkjh2c" path="res://Assets/UIArt/Font/EB_Garamond/static/EBGaramond-MediumItalic.ttf" id="1_6p01r"]
 [ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="1_6wcx4"]
 [ext_resource type="Script" uid="uid://7smpftpsurot" path="res://Scripts/Menu/credits_menu.gd" id="1_rc2un"]
+[ext_resource type="Texture2D" uid="uid://orjtipuxhs25" path="res://Assets/UIArt/menubackground.png" id="2_fk7rg"]
+[ext_resource type="Texture2D" uid="uid://b7y4lov2grhcv" path="res://Assets/UIArt/Untitled46_20261205195302.png" id="4_38lf1"]
 
 [node name="Credits" type="Control" unique_id=77148856]
 layout_mode = 3
@@ -20,6 +22,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_fk7rg")
+expand_mode = 3
+
+[node name="ColorRect" type="ColorRect" parent="TextureRect" unique_id=1226500369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
 
 [node name="CenterContainer" type="CenterContainer" parent="TextureRect" unique_id=1175830540]
 layout_mode = 1
@@ -100,13 +113,13 @@ text = "Lead Programmer:"
 [node name="Osoba 4" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=1245831344]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
-text = "Adolf Hitler"
+text = "Mrożon"
 
 [node name="Role 5" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=221057090]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_6wcx4")
 theme_override_font_sizes/font_size = 45
-text = "UI Designer & Programmer:"
+text = "UI Designe & Programmer:"
 
 [node name="Osoba 5" type="Label" parent="TextureRect/CenterContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=515161640]
 layout_mode = 2
@@ -145,3 +158,10 @@ grow_vertical = 0
 [node name="Label" type="Label" parent="TextureRect/CenterContainer2" unique_id=448035615]
 layout_mode = 2
 text = "Fonts: PixelPurl, EBGaramond. Third-party Assets: kenney.nl: UI Audio, Tiny Dungeon, Xurai · Lucid (Free RPG Music Asset Pack)"
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=151971454]
+layout_mode = 1
+offset_right = 249.19995
+offset_bottom = 178.0
+texture = ExtResource("4_38lf1")
+expand_mode = 1
