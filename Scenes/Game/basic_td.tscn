@@ -14,7 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://d16mrgfikqlca" path="res://Scenes/Game/artifact.tscn" id="6_vq5ol"]
 [ext_resource type="Script" uid="uid://drgprldrii48x" path="res://Scenes/Game/door.gd" id="8_dxcys"]
 [ext_resource type="Script" uid="uid://dqbh4t4ou54be" path="res://Scenes/Game/game_manager.gd" id="9_rmbwr"]
+[ext_resource type="Texture2D" uid="uid://k4pmpm0nep41" path="res://Assets/Art/Sprites/Bosses/TD1/bromkworth.png" id="11_0s2lc"]
+[ext_resource type="Texture2D" uid="uid://bfgm57nuqe2mf" path="res://Assets/Art/Sprites/Bosses/TD1/verity.png" id="12_g2c6f"]
 [ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="12_l7kch"]
+[ext_resource type="Texture2D" uid="uid://epsrhnovp8rs" path="res://Assets/Art/Sprites/Bosses/TD1/elijah.png" id="13_v8s5n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8f5sq"]
 texture = ExtResource("1_ww6nv")
@@ -511,6 +514,7 @@ curve = SubResource("Curve2D_r56n5")
 position = Vector2(150, 586)
 rotation = -1.5707964
 script = ExtResource("3_r56n5")
+boss_textures = Array[Texture2D]([ExtResource("11_0s2lc"), ExtResource("12_g2c6f"), ExtResource("13_v8s5n")])
 
 [node name="MobTimer" type="Timer" parent="." unique_id=322215829]
 wait_time = 0.5

@@ -5,6 +5,7 @@ const EnemyScene := preload("res://Scenes/Game/basic_enemy.tscn")
 @export var waves: Array[int] = [4, 6, 9, 12, 16, 3]
 @export var wave_gap := 1.5
 @export var boss_waves: Array[int] = [6]
+@export var boss_textures: Array[Texture2D] = []
 
 @onready var mob_timer: Timer = $"../../MobTimer"
 @onready var start_timer: Timer = $"../../StartTimer"
@@ -15,6 +16,7 @@ var to_spawn := 0
 var wave_running := false
 var next_wave := 0
 var _gap_token := 0
+var boss_spawned := 0
 func _ready() -> void:
 	start_timer.wait_time = 3.0
 	start_timer.start(3.0)
@@ -46,11 +48,30 @@ func _spawn_one() -> void:
 	var enemy := EnemyScene.instantiate()
 	enemy.board = board
 	path.add_child(enemy)
+	var mob := enemy as BasicEnemy
 	if (wave_index + 1) in boss_waves:
-		enemy.make_boss()
+		var tex: Texture2D = null
+		if boss_spawned < boss_textures.size():
+			tex = boss_textures[boss_spawned]
+		enemy.make_boss(12.0, tex)
+		boss_spawned += 1
+	elif mob != null:
+		mob.health = int(round(float(mob.health) * wave_hp_factor()))
 	var b := board.pick_branch()
-	if b != null:
-		enemy.use_branch(b)
+	if b != null and mob != null and not mob.is_boss:
+		mob.use_branch(b)
+
+func wave_hp_factor() -> float:
+	var normal: Array[int] = []
+	for i in waves.size():
+		if not ((i + 1) in boss_waves):
+			normal.append(i)
+	if normal.size() <= 1:
+		return 1.0
+	var k := normal.find(wave_index)
+	if k < 0:
+		return 1.0
+	return 1.0 + float(k) / float(normal.size() - 1)
 
 func _process(_delta: float) -> void:
 	if not wave_running or to_spawn > 0:
