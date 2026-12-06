@@ -115,7 +115,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if prompt_panel.visible and pending_branch != null:
 		prompt_yes.disabled = game.money < ARTIFACT_COST
-	_update_all_ranges(Input.is_key_pressed(KEY_SPACE))
+	_update_all_ranges(Input.is_key_pressed(KEY_TAB))
 	if ghost == null:
 		return
 	var cell := cell_under_mouse()

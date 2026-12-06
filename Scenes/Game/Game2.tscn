@@ -25,4 +25,4 @@ offset_left = 999.0
 layer = 2
 
 [node name="GameOver" parent="GameOverLayer" unique_id=450938851 instance=ExtResource("4_mmr75")]
-next_scene_path = "res://Scenes/Game/PostTD1.tscn"
+next_scene_path = "res://Scenes/Game/PostTD2.tscn"

@@ -2,6 +2,8 @@ extends Control
 const WALUTA_ICON := preload("res://Assets/Icons/walutaicon.png")
 const SPEEDS := [1.0, 2.0, 3.0]
 const UI_FONT := preload("res://Assets/UIArt/Font/PixelPurl.ttf")
+## Ile ms trzeba trzymać SPACJĘ, by puszczenie klawisza przywróciło stan sprzed wciśnięcia.
+const SPACE_HOLD_REVERT_MS := 400
 
 @onready var label_money: Label = $UITexture/UIColour/TopTDUI/StatsContainer/LabelMoney
 @onready var label_life: Label = $UITexture/UIColour/TopTDUI/StatsContainer/LabelLife
@@ -21,6 +23,9 @@ var paused := false
 var speed_index := 0
 var hint_panel: PanelContainer = null
 var countdown_label: Label = null
+var _space_held := false
+var _space_press_ms := 0
+var _pause_before_space := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -116,16 +121,77 @@ func _build_prices() -> void:
 		row.add_child(lbl)
 		price_labels.append(lbl)
 		
+## Obsługa klawiatury w TD: SPACE = pauza/odpauza, 1/2/3 = x1/x2/x3, TAB = zasięgi wież.
+## Robimy to w _input (przed GUI), żeby sfokusowany przycisk nie przechwytywał klawiszy.
+func _input(event: InputEvent) -> void:
+	if board == null or get_tree().paused or not (event is InputEventKey):
+		return
+	var key_event := event as InputEventKey
+	if key_event.echo:
+		return
+	if key_event.keycode == KEY_TAB:
+		# TAB jest trzymany na zasięgi (BasicTD), więc nie może przeskakiwać fokusu UI.
+		get_viewport().set_input_as_handled()
+		return
+	if key_event.keycode == KEY_SPACE:
+		get_viewport().set_input_as_handled()
+		if key_event.pressed:
+			_begin_space_press()
+		else:
+			_end_space_press()
+		return
+	var speed := _speed_from_key(key_event.keycode)
+	if speed >= 0:
+		get_viewport().set_input_as_handled()
+		if key_event.pressed:
+			_set_speed(speed)
+
+func _speed_from_key(code: Key) -> int:
+	if code >= KEY_1 and code <= KEY_3:
+		return int(code - KEY_1)
+	if code >= KEY_KP_1 and code <= KEY_KP_3:
+		return int(code - KEY_KP_1)
+	return -1
+
+func _toggle_pause() -> void:
+	_set_paused(not paused, true)
+
+## Pojedyncze wciśnięcie SPACJI = trwała zmiana stanu pauzy (od razu, bez opóźnienia).
+## Trzymanie SPACJI = zmiana tymczasowa: stan zmienia się natychmiast, a puszczenie
+## klawisza przywraca stan sprzed wciśnięcia (np. podejrzyj grę trzymając spację w pauzie).
+func _begin_space_press() -> void:
+	_space_held = true
+	_space_press_ms = Time.get_ticks_msec()
+	_pause_before_space = paused
+	_toggle_pause()
+
+func _end_space_press() -> void:
+	if not _space_held:
+		return
+	_space_held = false
+	if Time.get_ticks_msec() - _space_press_ms >= SPACE_HOLD_REVERT_MS:
+		_set_paused(_pause_before_space, true)
+
 func _on_play_pause_toggled(pressed: bool) -> void:
+	_set_paused(pressed, false)
+
+func _set_paused(value: bool, sync_button: bool) -> void:
 	_hide_start_hint()
-	paused = pressed
+	if paused == value:
+		return
+	paused = value
 	_apply_time()                        # 0.0 = pauza, inaczej mnożnik x1/x2/x3
-	if not pressed:
-		var st := board.get_node_or_null("StartTimer") as Timer
-		var grace_done := st == null or st.is_stopped()
-		var sp := board.get_node_or_null("Path2D/SpawnPoint")
-		if grace_done and sp != null and sp.has_method("request_wave"):
-			sp.request_wave()
+	if sync_button and play_pause != null:
+		play_pause.set_pressed_no_signal(paused)
+	if not paused:
+		_start_wave_if_needed()
+
+func _start_wave_if_needed() -> void:
+	var st := board.get_node_or_null("StartTimer") as Timer
+	var grace_done := st == null or st.is_stopped()
+	var sp := board.get_node_or_null("Path2D/SpawnPoint")
+	if grace_done and sp != null and sp.has_method("request_wave"):
+		sp.request_wave()
 
 func _on_back_menu_pressed() -> void:
 	get_tree().paused = false
