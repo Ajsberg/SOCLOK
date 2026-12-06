@@ -1,17 +1,16 @@
 [background arg="res://Assets/UIArt/Brick wall.png" fade="0.0"]
-join Esther center [animation="Fade In"]
+join Freebitty center [animation="Fade In"]
 join Aquanton left [animation="Fade In" z_index="1000000" mirrored="true"]
 Aquanton: “Ahahaha! Your blade is now your folly! The juices drip from your face oh so deliciously. Your friends have passed and now the bell tolls for you!”
-join Freebitty center
 Freebitty: “N-no please! I-I only wanted to help my town! Yours is a hatred unjust. Oh the slaughter!”
 join Aquary leftmost [animation="Fade In" mirrored="true"]
 Aquary: “Doth thou think Us dull? Thou cometh with a brigade of pikemen and now thee pleads mercy?!”
 Freebitty: “It was merely for our safety, a band of thieves died here! Was our village to suffer the plight it could not withstand but a second. I beg of you, let me go.”
 join Aqua right [animation="Fade In"]
-Aqua: “B-but Our master will not suffer such blasphemy! We have to end you. We have to!”
+Aqua: “B-but Our master won’t suffer such blasphemy! We have to end you. We have to!”
 Freebitty: “Have you no heart? It is not your liege’s right to steer your course. Remove your shackles tormented soul. Allow me my exit, please.”
 join Aquaves rightmost [animation="Fade In"]
-Aquaves: “Is it not the liege who made Us? A creator with certainty guides Us down the correct path. We will not relent, the reverent maker knows what is best for Us.”
+Aquaves: “Is it not the liege who made Us? A creator with certainty guides Us down the correct path. We shan’t relent, the venerable maker knows what is best for Us.”
 Freebitty: “Is it not your master which drove you to this conflict? Is it not your liege who risks your existence at every intrusion on this shrine?”
 Aqua: “…”
 Aqua: “Okay, but tell Us. Will you become Our friend if We let you go?”
@@ -22,6 +21,8 @@ Aqua: “No, We can’t leave. We like it here! even if that furnace thing sound
 Freebitty: “Fine then, I shall visit, seek me at the entrance every week, we can converse to your heart’s… Uh, to your flame's content.”
 Aqua: “R-Reall…”
 [i]A burning star barely misses Aqua in the air, it hits them in the chest[/i]
-update Esther [animation="Shake X" wait="true" mirrored="true"]
-update Esther [animation="Shake X" mirrored="false"]
-Esther: “Alas, enough of this meaningless exchange!”
+update Freebitty [animation="Shake X" wait="true" mirrored="true"]
+update Freebitty [animation="Shake X" mirrored="false"]
+leave Freebitty [animation="Slide Out Down"]
+join Esther center [animation="Fade In"]
+Esther: “Alas, I’ve had enough of this meaningless exchange.”

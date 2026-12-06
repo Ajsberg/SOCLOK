@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://d16mrgfikqlca" path="res://Scenes/Game/artifact.tscn" id="12_e0yes"]
 [ext_resource type="FontFile" uid="uid://cwho1g6j4fyaj" path="res://Assets/UIArt/Font/PixelPurl.ttf" id="13_40bcf"]
 [ext_resource type="Texture2D" uid="uid://cvun1yqwdgwsb" path="res://Assets/Art/Sprites/Bosses/TD2/freebitty.png" id="13_oea0r"]
+[ext_resource type="Texture2D" uid="uid://uyfqurv5kvmr" path="res://Assets/Art/Sprites/Bosses/TD2/preebitty.png" id="14_2ivq8"]
 [ext_resource type="Script" uid="uid://drgprldrii48x" path="res://Scenes/Game/door.gd" id="14_altgc"]
 [ext_resource type="Script" uid="uid://dqbh4t4ou54be" path="res://Scenes/Game/game_manager.gd" id="15_c2vvv"]
 
@@ -513,9 +514,9 @@ curve = SubResource("Curve2D_r56n5")
 [node name="SpawnPoint" type="PathFollow2D" parent="Path2D" unique_id=131416009]
 position = Vector2(9, 391)
 script = ExtResource("10_0xhdm")
-waves = Array[int]([6, 10, 15, 25, 40, 1, 3])
+waves = Array[int]([6, 10, 15, 25, 40, 1, 4])
 boss_waves = Array[int]([7])
-boss_textures = Array[Texture2D]([ExtResource("11_j4oim"), ExtResource("12_2ivq8"), ExtResource("13_oea0r")])
+boss_textures = Array[Texture2D]([ExtResource("11_j4oim"), ExtResource("12_2ivq8"), ExtResource("13_oea0r"), ExtResource("14_2ivq8")])
 
 [node name="MobTimer" type="Timer" parent="." unique_id=322215829]
 wait_time = 0.5

@@ -9,8 +9,8 @@ join Verity right [animation="Fade In" mirrored="true"]
 Verity: “Ooooh, ancient looking ain’t it? The hicks back in town were talkin’ ‘bout some ghosts.”
 Bromkworth: "Pre-Haunting eh? This could be worth a pretty penny. Boys!!! Dig into it, chop chop!"
 Seer: A crowd gathered over the freshly revealed stone, the song of picks quickly finding its pace. The door surrendered to the steel, slowly revealing the lingering darkness of the tomb. The cold breeze of the evening gave way to a hazy miasma enshrouding the bandits.
-Elijah: “I hope this will be enough, a scoundrel’s life is easy, but the risk, hardly worth it.
-Verity: “This here belongs to no one. There is no risk, man. Trust the job, we’ll bring some coin for mum.
+Elijah: “I hope this will be enough, a scoundrel’s life is easy, but the risk, hardly worth it."
+Verity: “This here belongs to no one. There is no risk, man. Trust the job, we’ll bring some coin for mum."
 Bromkworth: “Use yer noggin' some more Vert.  I’ve been in these before, treacherous things, they’ll have your legs broken and arse impaled before you know it. Watch yerselves, and we leave rich.”
 Seer: Silence, then a scream, then another. The three turned around in a flash, The crew gathered around a body. It was one of them, burned by some twisted force, contorting despite being already dead. A blue light emanating from the shadow.
 leave Bromkworth [animation="Slide To Left"]
